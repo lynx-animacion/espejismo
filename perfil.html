@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Perfil</title>
+<meta name="claude:search" content="Perfil público de una red social estilo afiche pop: el loft 3D de la persona ocupa toda la pantalla como la puerta de su casa, con un título gigante 'El loft de…' y un sticker torcido con salpicadura negra para tocar timbre y entrar a recorrerlo. Al costado, una columna con su credencial: retrato, nombre, pronombres, crew, frase, barrio, su lugar en el mapa de la ciudadela, botón para agregar a amigos y sus publicaciones. Brutalismo punk-pop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/perfil.css?v=2">
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<main class="perfil" id="perfil">
+  <!-- La puerta: la portada del loft a pantalla completa -->
+  <section class="puerta" aria-labelledby="titulo">
+    <img class="portada" id="portada" alt="">
+    <div class="rotulo">
+      <span class="etiqueta" id="etiqueta">Estás en la puerta de</span>
+      <h1 id="titulo"></h1>
+      <div class="datos-loft" id="datosLoft"></div>
+    </div>
+    <div class="timbre">
+      <svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 30c16 0 14 22 30 20s20-14 28-2-12 22 0 32 28 10 24 24-24 4-26 18 16 26 2 34-22-14-34-8-8 32-24 30-6-28-20-32-28 16-36 4 16-22 8-32-30-2-26-18 30-4 32-18-18-26-4-34 24 12 32 0-4-30 18-30z"/><circle cx="16" cy="40" r="6"/><circle cx="186" cy="168" r="7"/><circle cx="30" cy="186" r="4"/></svg>
+      <a class="fab" id="bEntrar" href="index.html"><span>Tocar timbre</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- La ficha: credencial, acciones, lugar y publicaciones -->
+  <aside class="ficha panel" aria-label="Credencial">
+    <div class="quien">
+      <img class="retrato" id="retrato" alt="">
+      <div>
+        <h2 id="nombre"></h2>
+        <p class="linea" id="linea"></p>
+        <span class="tag" id="crew" hidden></span>
+      </div>
+    </div>
+    <p class="frase" id="frase" hidden></p>
+    <div class="acciones" id="acciones"></div>
+    <dl class="info" id="info"></dl>
+    <section class="pubs" aria-labelledby="tPubs">
+      <div class="pubs-cab"><h3 id="tPubs">Publicaciones</h3><a href="muro.html" id="verMuro">ver en el muro</a></div>
+      <div class="pubs-grilla" id="pubs"></div>
+    </section>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="pie-legal"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a><a href="mailto:lynx.animacion@gmail.com">Contacto</a></footer>
+
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/perfil.js?v=15"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

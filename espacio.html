@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Espacio</title>
+<meta name="claude:search" content="Interior 3D de un bar, discoteca o espacio público de la ciudadela, en vivo: los avatares de otras personas caminan, hacen poses y hablan con globitos de texto sobre la cabeza. Estilo toon de bandas duras, brutalismo punk-pop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/foto.css?v=4">
+<link rel="stylesheet" href="css/espacio.css?v=6">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<main id="vista">
+  <div id="carga"><div><div class="logo">Espejismo</div><p id="cargaTxt">Entrando…</p><i><b id="cargaBar"></b></i></div></div>
+  <div class="cartel"><a class="volver" href="ciudadela.html" aria-label="Volver al mapa">←</a><div><h1 id="nombreLugar">Espacio</h1><small id="datoLugar"></small></div></div>
+  <div class="gente" id="gente" aria-live="polite"></div>
+  <div class="etiquetas" id="etiquetas"></div>
+  <div class="musica-sitio" id="musicaSitio" hidden></div>
+  <p class="aviso-cuenta" id="avisoCuenta" hidden>Estás mirando. <button type="button" id="bEntrarCuenta">Entrá con tu cuenta</button> para que te vean, caminar y hablar.</p>
+  <div class="barra" id="barra" hidden>
+    <form class="chat" id="chat" autocomplete="off">
+      <input name="t" maxlength="120" placeholder="Decí algo…" aria-label="Mensaje para la gente del espacio">
+      <button class="primario" type="submit">Decir</button>
+    </form>
+    <div class="gestos">
+      <button type="button" id="bGestos" aria-expanded="false" aria-controls="menuGestos">Gestos</button>
+      <div class="menu-gestos" id="menuGestos" hidden></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/musica.js?v=4"></script>
+<script type="module" src="js/espacio.js?v=22"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

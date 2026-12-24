@@ -1,0 +1,126 @@
+/* ==========================================================================
+   ESPEJISMO · Tu avatar (editor fanzine + credencial)
+   Solo lo propio de esta página. Lo compartido vive en espejismo.css.
+   ========================================================================== */
+
+body{overflow:hidden}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.vistas button{min-height:40px}
+.vistas button[aria-pressed=true]{background:var(--negro);color:var(--amarillo);box-shadow:3px 3px 0 var(--coral)}
+.vista{display:flex;gap:22px;padding:22px 28px 30px;min-height:0}
+.vista[hidden]{display:none}
+
+/* ---------- Editor: afiche tramado con el avatar como sticker ---------- */
+.poster{flex:1;min-width:0;position:relative;overflow:hidden;border:var(--borde);box-shadow:var(--sombra-grande);touch-action:none;cursor:grab;
+  background-color:var(--fondo);background-image:radial-gradient(rgb(17 17 17 / .22) 1.6px,transparent 2px);background-size:11px 11px}
+.poster.girando{cursor:grabbing}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(10px 10px 0 #111)}
+.poster-tit{position:absolute;left:24px;top:20px;transform:rotate(-3deg);pointer-events:none;z-index:2}
+.poster-tit h1{margin:0;font-size:54px;line-height:.92;font-weight:900;font-stretch:125%;text-transform:uppercase}
+.poster-tit p{display:inline-block;margin:10px 0 0;background:var(--negro);color:var(--amarillo);font-weight:800;font-size:13px;text-transform:uppercase;padding:5px 10px}
+.hilos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cinta{position:absolute;z-index:3;font-weight:900;font-stretch:120%;font-size:16px;padding:8px 14px;border:var(--borde-fino);background:var(--blanco);white-space:nowrap}
+.cinta[aria-pressed=true]{background:var(--amarillo);box-shadow:5px 5px 0 var(--negro)}
+.premio{position:absolute;right:20px;top:20px;z-index:3;width:112px;height:112px;border-radius:50%;border:var(--borde);background:var(--cian);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);text-align:center;font-weight:900;line-height:1.05;pointer-events:none}
+.premio span{font-size:28px;font-stretch:120%}
+.premio small{font-size:11px;text-transform:uppercase}
+.premio[hidden]{display:none}
+.carga{position:absolute;inset:0;z-index:5;display:grid;place-content:center;background:var(--amarillo);text-align:center}
+.carga .logo{font-size:56px}
+.carga p{font-weight:800;text-transform:uppercase;font-size:13px}
+.carga[hidden]{display:none}
+.poster .sticker{right:0;bottom:-14px;z-index:4}
+.poster .fab{background:var(--amarillo)}
+.poster .fab:hover{background:var(--amarillo)}
+
+/* ---------- Muestrario ---------- */
+.submats{padding:14px 18px 0;flex:none}
+/* prenda puesta (y cuerpo): una opción por objeto del modelo */
+.prendas{padding:14px 18px 0;flex:none;flex-wrap:wrap;gap:6px}
+.prendas[hidden]{display:none}
+.prendas button{font-size:13px}
+.prendas-sub{flex-basis:100%;font-size:11px;font-weight:800;text-transform:uppercase;margin-top:4px}
+/* cara: un deslizador por blendshape */
+.cara{padding:10px 18px 4px;display:grid;gap:12px;overflow:auto}
+.cara[hidden]{display:none}
+.cara label{display:grid;gap:4px;font-weight:800;font-size:13px;text-transform:uppercase}
+.cara input{width:100%;accent-color:var(--negro);min-height:28px}
+.nota-cara{margin:0;font-size:12px;text-transform:none;font-weight:600}
+.chips[hidden]{display:none}
+.submats[hidden]{display:none}
+.submats button{display:inline-flex;align-items:center;gap:7px}
+.submats i{width:16px;height:16px;border:2px solid var(--negro);flex:none}
+.muestrario{width:400px;flex:none;display:flex;flex-direction:column;overflow:hidden}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 18px;overflow-y:auto;align-content:start;grid-auto-rows:max-content;flex:1 1 auto;min-height:0}
+.chip > *{flex:none}
+.chip{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0;height:auto;text-align:left;text-transform:none;border:var(--borde-fino)}
+.chip i{display:block;height:78px;border-bottom:var(--borde-fino)}
+.chip b{font-size:12px;font-weight:900;padding:6px 8px 0;text-transform:uppercase}
+.chip small{font-size:11px;font-weight:500;padding:0 8px 7px}
+.chip[aria-pressed=true]{border-width:4px;box-shadow:5px 5px 0 var(--negro)}
+.chip[aria-pressed=true]::after{content:"";position:absolute;top:-11px;right:-11px;width:28px;height:28px;border-radius:50%;background:var(--negro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd400' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/16px no-repeat}
+.nota-tiendas{margin:0 18px;border-top:3px dashed var(--negro);padding-top:10px;font-size:13px}
+.pie{margin-top:auto;border-top:var(--borde);padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Credencial ---------- */
+.cred-zona{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px}
+.credencial{position:relative;width:440px;background:var(--blanco);border:var(--borde);box-shadow:12px 12px 0 var(--negro);transform:rotate(-3deg)}
+.cred-cab{background:var(--negro);color:var(--blanco);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.cred-cab .logo{font-size:32px;color:var(--amarillo);padding-top:4px}
+.cred-cab span{font-size:10px;font-weight:800;text-transform:uppercase;text-align:right;line-height:1.2}
+.cred-foto{position:relative;height:300px;background:var(--cian);border-bottom:var(--borde);overflow:hidden}
+.cred-sol{position:absolute;left:50%;top:28px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:var(--amarillo);border:var(--borde)}
+.cred-foto img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%)}
+.cred-foto img:not([src]){display:none}
+.cred-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0;padding:14px 16px}
+.cred-datos .ancho{grid-column:1/-1}
+.cred-datos dt{font-size:10px;font-weight:800;text-transform:uppercase;color:#555}
+.cred-datos dd{margin:0;font-weight:800;font-size:16px;border-bottom:3px solid var(--negro);min-height:24px;overflow-wrap:anywhere}
+#cNombre{font-weight:900;font-stretch:120%;font-size:22px;text-transform:uppercase}
+.cred-datos .frase{font-weight:500;font-style:italic;font-size:14px}
+.cred-pie{display:flex;align-items:center;gap:12px;padding:0 16px 14px;font-weight:800;font-size:13px}
+.barras{flex:1;height:30px;background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px 7px,transparent 7px 11px,#111 11px 15px,transparent 15px 18px)}
+.sello{position:absolute;right:-28px;top:250px;width:120px;height:120px;border-radius:50%;border:5px solid var(--coral);color:var(--coral);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-stretch:120%;font-size:16px;line-height:1.05;text-transform:uppercase;transform:rotate(14deg);background:rgb(255 255 255 / .85)}
+.sello.ok{border-color:#00b56a;color:#008a50}
+.cred-form{width:560px;flex:none;display:flex;flex-direction:column;overflow:hidden}
+.campos{padding:18px 20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo>span{font-size:12px;font-weight:900;text-transform:uppercase}
+.campo input,.campo select{font:inherit;font-size:16px;min-height:46px;border:var(--borde-fino);padding:0 12px;border-radius:0;background:var(--blanco);color:var(--negro)}
+.campo input:focus-visible,.campo select:focus-visible,.check input:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.fila2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.check input{width:24px;height:24px;accent-color:var(--negro)}
+.privado{margin:-4px 0 0;font-size:13px;background:var(--gris);border:3px dashed var(--negro);padding:8px 10px}
+.error{margin:0;background:var(--rojo);border:var(--borde-fino);padding:8px 10px;font-weight:700;font-size:14px}
+.error[hidden]{display:none}
+
+/* ---------- Celular ---------- */
+@media(max-width:800px){
+  .app{height:calc(100dvh - 64px)}
+  header{flex-wrap:nowrap}
+  .vistas button{min-height:36px;padding:0 8px;font-size:11px}
+  .vista{flex-direction:column;gap:10px;padding:10px;overflow-y:auto}
+  .poster{flex:none;height:52vh;min-height:360px;box-shadow:5px 5px 0 var(--negro)}
+  .poster-tit h1{font-size:30px}.poster-tit p{font-size:10px}
+  .cinta{font-size:12px;padding:5px 9px}
+  .premio,.poster-tit p{display:none}
+  .poster .sticker{width:130px;height:130px}
+  .muestrario{width:auto;flex:none}
+  .chips{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:96px;overflow-x:auto;overflow-y:hidden;padding:12px}
+  .chip i{height:56px}
+  .nota-tiendas{display:none}
+  .pie{padding:10px 12px}
+  .cred-zona{flex:none;padding:16px 0}
+  .credencial{width:min(330px,88vw)}
+  .cred-foto{height:220px}
+  .poster-tit{left:14px;top:12px}.cred-sol{width:180px;height:180px;margin-left:-90px}
+  .sello{width:86px;height:86px;font-size:12px;right:-14px;top:170px}
+  .cred-form{width:auto;flex:none}
+  .fila2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* prendas y peinados especiales: el precio en clicks hasta desbloquearlos (supabase/12_clicks.sql) */
+#prendas button .precio{display:inline-block;margin-left:6px;padding:1px 6px 1px 18px;background:var(--negro);color:var(--amarillo);font-size:10px;font-weight:800;vertical-align:1px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd400' stroke-width='3'%3E%3Crect x='5' y='11' width='14' height='10'/%3E%3Cpath d='M8 11V7a4 4 0 018 0v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:11px;background-position:4px 50%}

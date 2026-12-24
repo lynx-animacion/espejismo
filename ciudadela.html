@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Ciudadela</title>
+<meta name="claude:search" content="Mapa 2D visto desde arriba de una ciudad ficticia, estilo afiche pop: manzanas blancas con borde negro y sombra dura, calles de color, avenidas amarillas, un parque, una diagonal y una rotonda. Se mueve y se hace zoom; se tocan bares, discotecas y espacios públicos marcados con stencils, y en los lotes libres el usuario crea su propio espacio pagando con clicks. Parecido a un mapa de videojuego o de barrio, brutalismo punk-pop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/ciudadela.css?v=6">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html" aria-current="page">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <span class="saldo"><b id="clicks">1.250</b> clicks</span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<main class="marco" id="marco">
+  <svg class="mapa" id="mapa" role="application" aria-label="Mapa de la ciudadela. Arrastrá para moverte, usá la rueda o pellizcá para acercar, y tocá un lugar para ver qué es."></svg>
+  <div class="titulo-mapa"><h1>La ciudadela</h1></div>
+  <div class="filtros tabs" role="group" aria-label="Mostrar">
+    <button data-f="todo" aria-pressed="true">Todo</button>
+    <!-- bares y discotecas en pausa: <button data-f="bar">Bares</button> <button data-f="disco">Discotecas</button> -->
+    <button data-f="publico" aria-pressed="false">Plazas</button>
+    <button data-f="libre" aria-pressed="false">Lotes libres</button>
+  </div>
+  <div class="zoom">
+    <button id="zMas" aria-label="Acercar">+</button>
+    <button id="zMenos" aria-label="Alejar">−</button>
+    <button id="zCentro" aria-label="Ver todo el mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<aside class="panel info" id="info" aria-live="polite"></aside>
+</div>
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/musica.js?v=3"></script>
+<script src="js/ciudadela.js?v=18"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

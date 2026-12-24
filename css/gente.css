@@ -1,0 +1,28 @@
+/* ESPEJISMO · Gente (gente.html) */
+.gente{max-width:980px;margin:28px auto 30px;padding:0 16px}
+.gente h1{margin:0 0 14px;font-size:clamp(34px,7vw,56px);line-height:1;font-weight:900;font-stretch:125%;text-transform:uppercase}
+.buscar{padding:16px 18px;margin:0 0 10px;display:grid;gap:8px}
+.buscar label{font-weight:800;font-size:12px;text-transform:uppercase}
+.buscar .fila{display:flex;gap:10px}
+.buscar input{flex:1;font:inherit;font-size:18px;min-height:50px;padding:0 14px;border:var(--borde-fino);background:var(--blanco)}
+.buscar input:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.buscar button{min-height:50px}
+.gente .estado{min-height:1.4em;margin:6px 0 4px;font-weight:700}
+.gente .etiqueta{display:inline-block;margin:18px 0 12px;padding:6px 12px;background:var(--negro);color:var(--amarillo);font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.gente .nota{margin:-4px 0 12px;font-size:13px;font-weight:600}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.tarjeta{display:grid;grid-template-columns:72px 1fr;grid-template-rows:1fr auto;gap:10px 14px;padding:14px}
+.tarjeta img,.tarjeta .sin-retrato{width:72px;height:72px;border-radius:50%;border:var(--borde-fino);object-fit:cover;object-position:50% 12%;background:var(--cian)}
+.tarjeta .sin-retrato{display:block}
+.tarjeta .datos{display:grid;align-content:start;gap:2px}
+.tarjeta .datos b{font-size:18px;font-weight:900;line-height:1.1}
+.tarjeta .arroba{font-size:13px;font-weight:700}
+.tarjeta small{font-size:12px;font-weight:600}
+.tarjeta q{font-size:13px;font-style:italic;margin-top:2px}
+.tarjeta .acciones{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap}
+.tarjeta .boton{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:var(--borde-fino);background:var(--blanco);color:var(--negro);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:12px}
+.tarjeta button{min-height:40px;font-size:12px}
+.tarjeta button.ya{background:var(--negro);color:var(--amarillo)}
+.tarjeta .vos{display:inline-flex;align-items:center;font-weight:800;font-size:12px;text-transform:uppercase}
+@media(max-width:800px){.gente{margin:16px auto 20px}.buscar .fila{flex-direction:column}}
+.toast{position:fixed;top:90px;z-index:30}

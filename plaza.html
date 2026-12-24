@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Armar plaza</title>
+<meta name="claude:search" content="Editor 3D de plazas estilo afiche pop: el dueño de un espacio público lo arma con bloques (bancos, mesas, separadores, desniveles con escalones), igual que se decora el loft. Paneles blancos con bordes negros gruesos, grilla, rotar, mover y pintar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/loft.css?v=11">
+<link rel="stylesheet" href="css/foto.css?v=4">
+</head>
+<body data-modo="plaza">
+<div class="app">
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <span id="estado"></span>
+  <a id="bVivo" class="btn" href="ciudadela.html">Ver en vivo</a>
+  <button id="bDeshacer" class="ed" disabled title="Deshacer (Ctrl+Z)">Deshacer</button>
+  <button id="bJson" class="ed">Datos JSON</button>
+  <button id="bVaciar" class="ed">Vaciar</button>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<aside class="panel">
+  <div class="cab"><b id="plazaNombre">Plaza</b><span>armar con bloques</span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="lista" id="lista"></div>
+</aside>
+
+<main id="vista">
+  <div class="ayuda" id="ayuda">Elegí un bloque del catálogo · los desniveles se pisan y se les puede poner cosas arriba · arrastrá el fondo para girar la cámara · rueda o pellizco para zoom</div>
+  <div class="sel panel" id="sel">
+    <div class="fila"><strong id="selNombre"></strong>
+      <button id="bRotar" title="Rotar (R)" aria-label="Rotar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg></button>
+      <button id="bDuplicar" title="Duplicar" aria-label="Duplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+      <button id="bBorrar" class="borrar" title="Borrar (Supr)" aria-label="Borrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+    <div class="partes" id="selPartes" hidden></div>
+    <div id="selColores"></div>
+  </div>
+  <div class="sticker">
+    <svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 30c16 0 14 22 30 20s20-14 28-2-12 22 0 32 28 10 24 24-24 4-26 18 16 26 2 34-22-14-34-8-8 32-24 30-6-28-20-32-28 16-36 4 16-22 8-32-30-2-26-18 30-4 32-18-18-26-4-34 24 12 32 0-4-30 18-30z"/><circle cx="16" cy="40" r="6"/><circle cx="186" cy="168" r="7"/><circle cx="30" cy="186" r="4"/></svg>
+    <button class="fab" id="bEditar" title="Armar plaza (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Armar plaza</span></button>
+  </div>
+  <button class="musica-btn" id="bMusica" aria-label="Música del loft" aria-expanded="false" aria-controls="musicaPop" title="Música del loft" hidden>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l11-2v12.5a3 3 0 1 1-2-2.83V6.4l-7 1.27V18a3 3 0 1 1-2-2.83z"/></svg>
+    <span class="musica-btn-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <div class="musica-pop" id="musicaPop" role="dialog" aria-label="Música del loft" hidden>
+    <div class="cab"><b id="musicaTit">Música del loft</b><button class="musica-cerrar" id="bMusicaCerrar" aria-label="Cerrar">×</button></div>
+    <div class="musica-pop-cuerpo"><div id="musicaLoft"></div><div id="musicaForm"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div id="carga"><div><div class="logo">Espejismo</div><p id="cargaTxt">Cargando modelos…</p><i><b id="cargaBar"></b></i></div></div>
+</main>
+</div>
+
+<dialog id="dlg">
+  <h2>Datos de la plaza</h2>
+  <p>Esto es lo que se guarda de la plaza (en las de ejemplo, es lo que va en <code>plaza:</code> dentro de js/datos.js). Podés copiarlo, pegar uno nuevo y aplicarlo, o cargar un archivo .json.</p>
+  <textarea id="txt" spellcheck="false"></textarea>
+  <div class="fila">
+    <button id="bCopiar">Copiar</button>
+    <label class="btn">Cargar archivo<input type="file" id="fArchivo" accept=".json,application/json"></label>
+    <span class="sp"></span>
+    <button id="bAplicar" class="primario">Aplicar</button>
+    <button id="bCerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/musica.js?v=4"></script>
+<script type="module" src="js/loft.js?v=30"></script>
+
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+*.blend1
+.DS_Store
+# copias de respaldo de los editores
+*~
+# página de prueba local, no va al sitio
+prueba-musica.html
+# los .blend no hacen falta para el sitio (y en un repo público cualquiera los puede bajar); borrá esta línea si los querés subir
+*.blend

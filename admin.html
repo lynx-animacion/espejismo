@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espejismo · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/admin.css?v=9">
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<main class="admin">
+  <h1>Panel de admin</h1>
+  <p class="estado" id="estado" role="status">Comprobando tu cuenta…</p>
+
+  <div id="contenido" hidden>
+    <section class="panel resumen" aria-labelledby="tResumen"><h2 id="tResumen">Resumen</h2><div class="cifras" id="cifras"></div></section>
+
+    <section class="panel" aria-labelledby="tDen">
+      <h2 id="tDen">Denuncias</h2>
+      <div class="pestanias" role="tablist" aria-label="Estado de las denuncias">
+        <button type="button" role="tab" data-estado="abierta" aria-selected="true">Abiertas</button>
+        <button type="button" role="tab" data-estado="resuelta" aria-selected="false">Resueltas</button>
+        <button type="button" role="tab" data-estado="descartada" aria-selected="false">Descartadas</button>
+      </div>
+      <div id="denuncias"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="tCuenta">
+      <h2 id="tCuenta">Buscar una cuenta</h2>
+      <form class="buscar" id="fBuscar"><label><span>@ de la cuenta</span><span class="arroba"><b>@</b><input name="u" autocomplete="off" spellcheck="false" maxlength="20" required></span></label><button class="primario" type="submit">Buscar</button></form>
+      <div id="cuenta"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="tSusp"><h2 id="tSusp">Cuentas suspendidas</h2><div id="suspendidas"></div></section>
+
+    <section class="panel" aria-labelledby="tFotos"><h2 id="tFotos">Fotos más nuevas</h2><p class="nota">Todas, también las "Solo amigos" y las de cuentas suspendidas.</p><div class="fotos" id="fotos"></div></section>
+
+    <section class="panel" aria-labelledby="tComs"><h2 id="tComs">Comentarios más nuevos</h2><div id="comentarios"></div></section>
+
+    <section class="panel" aria-labelledby="tLug"><h2 id="tLug">Lugares abiertos</h2><div id="lugares"></div></section>
+
+    <section class="panel" aria-labelledby="tAct"><h2 id="tAct">Actividad de las últimas 24 horas</h2><p class="nota">Las cuentas que más hicieron cada cosa. Sirve para ver si alguien anda al borde de los límites (los números se cambian en la tabla <code>limites</code>).</p><div id="actividad"></div></section>
+
+    <section class="panel" aria-labelledby="tReg"><h2 id="tReg">Registro de acciones</h2><div id="registro"></div></section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script type="module" src="js/admin.js?v=10"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

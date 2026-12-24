@@ -1,0 +1,72 @@
+/* ==========================================================================
+   ESPEJISMO · Modo foto (componente reutilizable)
+   Lo usa cualquier página con escena 3D (hoy el loft). Necesita espejismo.css.
+   ========================================================================== */
+
+/* ---------- Botón de cámara (en paseo) ---------- */
+.foto-btn{position:absolute;right:14px;top:14px;z-index:3;width:56px;height:56px;min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--negro);color:var(--blanco);border:var(--borde);box-shadow:4px 4px 0 var(--coral)}
+.foto-btn:hover{background:var(--negro);transform:rotate(-4deg)}
+.foto-btn svg{width:28px;height:28px}
+.editando .foto-btn,.foto .foto-btn{display:none}
+
+/* al entrar al modo foto se esconde todo lo del loft */
+.app.foto .sticker:not(.obturador),.app.foto .ayuda,.app.foto .sel{display:none}
+
+/* ---------- Capa del modo foto ---------- */
+.foto-ui{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:300px minmax(0,1fr);pointer-events:none}
+.foto-ui[hidden]{display:none}
+.foto-panel{position:relative;z-index:2;pointer-events:auto;margin:14px;align-self:start;max-height:calc(100% - 28px);display:flex;flex-direction:column;overflow:hidden}
+.foto-panel .cab{align-items:center}
+.foto-salir{width:40px;min-height:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--blanco);color:var(--negro);border-color:var(--blanco)}
+.foto-salir svg{width:20px;height:20px}
+.foto-secs{overflow-y:auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:16px}
+.foto-sec{display:flex;flex-direction:column;gap:8px}
+.foto-sec>span{font-size:12px;font-weight:900;font-stretch:115%;text-transform:uppercase}
+.foto-sec input[type=range]{width:100%;height:32px;accent-color:var(--negro)}
+.foto-tip{margin:0;font-size:12px;line-height:1.4}
+
+.foto-area{position:relative;z-index:1;pointer-events:none}
+.visor{position:absolute;outline:3px solid var(--blanco);box-shadow:0 0 0 200vmax rgb(17 17 17 / .55)}
+.visor::before,.visor::after{content:"";position:absolute;width:34px;height:34px;border:6px solid var(--blanco)}
+.visor::before{left:-9px;top:-9px;border-right:0;border-bottom:0}
+.visor::after{right:-9px;bottom:-9px;border-left:0;border-top:0}
+.obturador{right:6px;bottom:-12px}
+.obturador .fab{white-space:nowrap}
+.obturador .fab svg{width:22px;height:22px}
+.flash{position:absolute;inset:0;background:var(--blanco);opacity:0;pointer-events:none}
+.flash.on{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+
+/* ---------- Vista previa ---------- */
+.foto-dlg{width:min(1040px,96vw);max-height:94vh}
+.foto-cuerpo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding:18px;overflow:auto}
+.foto-lienzo{display:block;width:100%;height:auto;border:var(--borde);background:var(--gris)}
+.foto-opc{display:flex;flex-direction:column;gap:14px}
+.foto-opc textarea{display:block;width:100%;height:auto;margin:0;font:inherit;font-size:16px;border:var(--borde-fino);padding:10px;resize:vertical;border-radius:0;background:var(--blanco);color:var(--negro)}
+.foto-opc textarea:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.foto-firma{align-self:flex-start}
+.foto-firma[aria-pressed=true]{background:var(--amarillo);box-shadow:var(--sombra-chica)}
+.foto-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.foto-acc[hidden],.foto-ok[hidden],.foto-sec[hidden]{display:none}
+.foto-ok{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--cian);border:var(--borde);padding:14px}
+.foto-ok b{font-weight:900;font-stretch:125%;font-size:22px;text-transform:uppercase}
+.foto-ok .boton{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:var(--borde-fino);color:var(--negro);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:13px}
+
+/* ---------- Celular ---------- */
+@media(max-width:800px){
+  .foto-ui{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .foto-area{grid-row:1}
+  .foto-panel{grid-row:2;margin:0 8px 8px;max-height:36vh;align-self:end}
+  .foto-panel .cab{padding:8px 12px}
+  .foto-secs{padding:10px 12px 12px;gap:10px}
+  .foto-tip{display:none}
+  .foto-btn{width:50px;height:50px;min-height:50px}
+  .obturador{width:130px;height:130px;right:-4px;bottom:-16px}
+  .foto-cuerpo{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+}
+
+/* tintas de Stencil y Monotono */
+.foto-tinta-sec[hidden]{display:none}
+.foto-tintas{display:flex;flex-wrap:wrap;gap:8px}
+.foto-tintas button{width:40px;height:40px;min-height:40px;padding:0;border:var(--borde-fino)}
+.foto-tintas button[aria-pressed=true]{outline:4px solid var(--negro);outline-offset:2px;transform:rotate(-6deg)}

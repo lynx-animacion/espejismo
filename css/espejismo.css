@@ -1,0 +1,141 @@
+/* ==========================================================================
+   ESPEJISMO · design system compartido
+   Brutalismo punk-pop: campos de color plano, bordes negros gruesos,
+   sombras negras duras, esquinas rectas. Lo usan todas las páginas.
+   ========================================================================== */
+
+/* ---------- Tipografías ----------
+   Stab: solo logotipo (sin tildes ni ñ; licencia web a confirmar con el autor).
+   Archivo (Google Fonts, se enlaza en cada HTML): todo lo demás. */
+@font-face{font-family:Stab;src:url(../fonts/Stab.ttf) format("truetype");font-display:swap}
+
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme:light;
+  --negro:#111; --blanco:#fff; --gris:#f2f2f2;
+  --amarillo:#ffd400; --coral:#ff5a4e; --rojo:#ff3b30; --cian:#00c2d1;
+  --fondo:#ff5a4e;                       /* cada página/espacio puede cambiarlo */
+  --borde:4px solid var(--negro);
+  --borde-fino:3px solid var(--negro);
+  --sombra:6px 6px 0 var(--negro);
+  --sombra-grande:8px 8px 0 var(--negro);
+  --sombra-chica:3px 3px 0 var(--negro);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--negro);font:15px/1.45 Archivo,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Logotipo ---------- */
+.logo{font-family:Stab,Archivo,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+
+/* ---------- Botones ---------- */
+button{font:inherit;color:inherit;cursor:pointer;border:var(--borde-fino);background:var(--blanco);border-radius:0;min-height:44px;padding:0 14px;font-weight:800;text-transform:uppercase;font-size:13px}
+@media(hover:hover){button:hover{background:var(--amarillo)}}  /* en pantallas táctiles el hover queda pegado */
+button:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;background:var(--blanco)}
+.primario{background:var(--amarillo);box-shadow:var(--sombra-chica)}
+.peligro{background:var(--rojo)}
+.sp{flex:1}
+
+/* ---------- Cabecera y navegación ---------- */
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--amarillo);border-bottom:var(--borde);flex-wrap:wrap}
+header .logo{font-size:40px;padding-top:4px;margin-right:8px}
+nav{display:flex;gap:8px}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:var(--borde-fino);background:var(--blanco);color:var(--negro);text-decoration:none;font-weight:800;font-stretch:115%;font-size:14px;text-transform:uppercase}
+nav a:hover{background:var(--blanco);box-shadow:var(--sombra-chica)}
+nav a:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+nav [aria-current]{background:var(--negro);color:var(--amarillo);box-shadow:4px 4px 0 var(--coral)}
+nav [aria-current]:hover{background:var(--negro);box-shadow:4px 4px 0 var(--coral)}
+nav small{font-size:10px;font-weight:600;text-transform:none;margin-left:4px}
+@media(max-width:800px){
+  header{padding:8px 10px;gap:6px}header .logo{font-size:28px}header button{min-height:40px;padding:0 10px;font-size:12px}
+  /* en el celular la navegación pasa a una barra fija abajo */
+  body{padding-bottom:64px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:64px;background:var(--amarillo);border-top:var(--borde)}
+  nav a,nav button{justify-content:center;min-height:0;height:100%;border:0;border-right:var(--borde-fino);font-size:12px;padding:0 4px}
+  nav>:last-child{border-right:0}
+  nav [aria-current],nav [aria-current]:hover{box-shadow:none}
+  nav small{display:none}
+}
+
+/* ---------- Botón de perfil (tu avatar en la cabecera) ---------- */
+.yo{flex:none;width:50px;height:50px;border-radius:50%;border:var(--borde-fino);overflow:hidden;display:block;box-shadow:3px 3px 0 var(--negro);
+  background:var(--cian) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4 21c1-5 4-7 8-7s7 2 8 7'/%3E%3C/svg%3E") center/26px no-repeat}
+.yo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:var(--cian)}
+.yo img:not([src]){display:none}
+.yo[aria-current]{box-shadow:3px 3px 0 var(--coral)}
+.yo:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+@media(max-width:800px){.yo{width:42px;height:42px}}
+
+/* ---------- Panel (caja blanca con borde y sombra dura) ---------- */
+.panel{background:var(--blanco);border:var(--borde);box-shadow:var(--sombra-grande)}
+.cab{background:var(--negro);color:var(--blanco);padding:12px 16px;display:flex;align-items:baseline;justify-content:space-between;flex:none}
+.cab b{font-weight:900;font-stretch:125%;font-size:22px;text-transform:uppercase;line-height:1}
+.cab span{font-size:12px;color:var(--amarillo)}
+@media(max-width:800px){.panel{box-shadow:5px 5px 0 var(--negro)}}
+
+/* ---------- Pestañas ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:40px;padding:0 11px;font-size:12px}
+.tabs button[aria-pressed=true]{background:var(--amarillo);box-shadow:var(--sombra-chica)}
+
+/* ---------- Muestras de color ---------- */
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:38px;height:38px;min-height:38px;padding:0;border:var(--borde-fino)}
+.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--blanco),var(--sombra-chica)}
+.sw .orig{background:conic-gradient(#888 0 25%,#ddd 0 50%,#888 0 75%,#ddd 0) 0 0/14px 14px}
+
+/* ---------- Sticker con salpicadura (acción principal flotante) ----------
+   <div class="sticker"><svg>…salpicadura…</svg><button class="fab">…</button></div> */
+.sticker{position:absolute;right:4px;bottom:-10px;width:190px;height:190px;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.sticker>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--negro)}
+.fab{position:relative;pointer-events:auto;font-weight:900;font-stretch:125%;font-size:18px;background:var(--coral);border:var(--borde);padding:10px 18px;min-height:54px;transform:rotate(-5deg);display:flex;align-items:center;gap:8px;transition:transform .12s}
+.fab:hover{background:var(--coral);transform:rotate(-2deg) scale(1.04)}
+.fab svg{width:20px;height:20px}
+@media(max-width:800px){.sticker{width:140px;height:140px;right:0;bottom:-14px}.fab{font-size:14px;min-height:46px;padding:8px 12px}}
+
+/* ---------- Aviso flotante ---------- */
+.toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:var(--negro);color:var(--amarillo);border:var(--borde-fino);padding:8px 14px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:4px 4px 0 var(--blanco)}
+.toast.on{opacity:1}
+
+/* ---------- Ventana (dialog) ---------- */
+dialog{border:var(--borde);box-shadow:var(--sombra-grande);border-radius:0;background:var(--blanco);color:var(--negro);width:min(640px,94vw);padding:0}
+dialog::backdrop{background:rgb(17 17 17 / .55)}
+dialog h2{margin:0;font-size:22px;font-weight:900;font-stretch:125%;text-transform:uppercase;background:var(--amarillo);border-bottom:var(--borde);padding:14px 18px}
+dialog p{margin:14px 18px 10px;font-size:14px}
+dialog textarea{display:block;width:calc(100% - 36px);margin:0 18px;height:44vh;font:13px/1.4 ui-monospace,monospace;background:var(--gris);color:var(--negro);border:var(--borde-fino);padding:10px}
+dialog .fila{display:flex;gap:8px;padding:14px 18px 18px;flex-wrap:wrap}
+dialog label.btn{display:inline-flex;align-items:center;border:var(--borde-fino);min-height:44px;padding:0 14px;cursor:pointer;font-weight:800;text-transform:uppercase;font-size:13px}
+dialog label.btn input{display:none}
+
+/* ---------- Música (js/musica.js): reproductor sticker de lofts y espacios ---------- */
+.musica{display:flex;align-items:center;gap:10px;background:var(--negro);color:var(--blanco);border:var(--borde-fino);padding:6px 12px 6px 6px;box-shadow:4px 4px 0 var(--coral);transform:rotate(-1.5deg);max-width:min(360px,100%)}
+.musica-boton{flex:none;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:var(--amarillo);color:var(--negro);border:3px solid var(--blanco)}
+.musica-boton svg{width:20px;height:20px;fill:currentColor}
+.musica-boton:disabled{background:#555;color:#bbb}
+.musica-texto{min-width:0;display:grid;line-height:1.2}
+.musica-texto small{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--amarillo)}
+.musica-tema{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.musica-enlace{color:var(--blanco);font-size:12px;font-weight:700}
+.musica-eq{flex:none;display:flex;align-items:flex-end;gap:3px;height:18px;margin-left:auto}
+.musica-eq i{width:4px;height:5px;background:var(--coral)}
+.musica[data-estado=sonando] .musica-eq i{animation:eq .8s ease-in-out infinite alternate}
+.musica[data-estado=sonando] .musica-eq i:nth-child(2){animation-delay:-.3s}
+.musica[data-estado=sonando] .musica-eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{from{height:4px}to{height:18px}}
+@media(prefers-reduced-motion:reduce){.musica-eq i{animation:none!important;height:12px!important}}
+.musica[data-estado=cargando] .musica-boton{opacity:.7}
+/* el reproductor oficial de SoundCloud queda escondido */
+/* dentro de la pantalla (Chrome frena los marcos de otros sitios que quedan fuera de la vista), pero invisible y sin tapar nada */
+.musica-marco{position:fixed;right:0;bottom:0;width:4px;height:4px;border:0;opacity:.01;pointer-events:none;z-index:-1}
+/* campo para pegar el enlace */
+.campo-musica{display:flex;gap:8px;flex-wrap:wrap}
+.campo-musica input{flex:1 1 180px;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:var(--borde-fino)}
+.campo-musica .nota{flex-basis:100%;margin:0;font-size:12px}
+
+/* el pie con los enlaces legales (muro, perfil, ciudadela) */
+.pie-legal{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:24px 0 18px;font-size:12px;font-weight:700}
+.pie-legal a{color:var(--negro);text-underline-offset:3px}

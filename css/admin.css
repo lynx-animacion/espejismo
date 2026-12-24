@@ -1,0 +1,80 @@
+/* ==========================================================================
+   ESPEJISMO · Panel de admin (admin.html)
+   ========================================================================== */
+.admin{max-width:1100px;margin:0 auto;padding:10px 28px 60px;display:grid;gap:22px}
+@media(max-width:800px){.admin{padding:6px 12px 90px}}
+.admin h1{margin:0;font-size:40px;font-weight:900;font-stretch:125%;text-transform:uppercase}
+.admin .panel{padding:18px 20px}
+.admin h2{margin:0 0 12px;font-size:20px;font-weight:900;font-stretch:120%;text-transform:uppercase}
+.estado{margin:0;font-weight:700}
+.estado code,.nota code{background:var(--blanco);border:var(--borde-fino);padding:2px 6px;font-size:13px;word-break:break-all}
+.nota{margin:-6px 0 12px;font-size:13px;font-weight:600}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.cifras div{border:var(--borde-fino);padding:10px 12px;background:var(--amarillo)}
+.cifras b{display:block;font-size:30px;font-weight:900;line-height:1}
+.cifras span{font-size:12px;font-weight:800;text-transform:uppercase}
+.buscar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.buscar label{display:grid;gap:4px;flex:1;min-width:220px}
+.buscar label > span:first-child{font-weight:800;font-size:12px;text-transform:uppercase}
+.arroba{display:flex}
+.arroba b{display:grid;place-items:center;padding:0 10px;border:var(--borde-fino);border-right:0;background:var(--negro);color:var(--amarillo)}
+.arroba input,.admin select,.admin input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:var(--borde-fino);background:var(--blanco);width:100%}
+.ficha{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;border:var(--borde-fino);padding:14px;background:#fffbe6}
+.ficha img{width:96px;height:96px;object-fit:cover;border:var(--borde-fino);background:var(--fondo)}
+.ficha dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0 0 12px;font-size:14px}
+.ficha dt{font-weight:800;text-transform:uppercase;font-size:12px;align-self:center}
+.ficha dd{margin:0;overflow-wrap:anywhere}
+.etiqueta{display:inline-block;padding:1px 8px;border:2px solid var(--negro);font-size:12px;font-weight:900;text-transform:uppercase;background:var(--blanco)}
+.etiqueta.mala{background:var(--coral)}
+.etiqueta.admin{background:var(--negro);color:var(--amarillo)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.acciones label{display:grid;gap:4px;font-size:12px;font-weight:800;text-transform:uppercase}
+.acciones label.motivo{flex:1;min-width:200px}
+.peligro{background:var(--coral)}
+@media(max-width:560px){.ficha{grid-template-columns:1fr}}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:var(--borde-fino);padding:8px 12px;background:var(--blanco)}
+.lista li > div{min-width:0;flex:1}
+.lista small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.lista q{font-weight:600;overflow-wrap:anywhere}
+.lista .vacio{justify-content:flex-start;font-weight:700}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.fotos figure{margin:0;border:var(--borde-fino);background:var(--blanco);display:grid}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:var(--borde-fino)}
+.fotos figcaption{padding:8px;font-size:13px;display:grid;gap:6px}
+.fotos figcaption b{font-size:13px}
+.fotos button{min-height:38px;font-size:12px}
+.registro{width:100%;border-collapse:collapse;font-size:13px}
+.registro th,.registro td{text-align:left;padding:6px 8px;border-bottom:2px solid var(--negro);vertical-align:top}
+.registro th{font-size:12px;text-transform:uppercase}
+.registro-caja{overflow-x:auto}
+.ficha .sin-retrato{display:block;width:96px;height:96px;border:var(--borde-fino);background:var(--fondo)}
+.pestanias{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pestanias button{min-height:40px;font-size:13px}
+.pestanias button[aria-selected="true"]{background:var(--negro);color:var(--amarillo)}
+.denuncias li{display:block}
+.denuncias li.den-menor{border-left:10px solid var(--coral)}
+.denuncias li.den-acoso,.denuncias li.den-odio,.denuncias li.den-sexual{border-left:10px solid var(--negro)}
+.denuncias .detalle{margin:8px 0 0;font-weight:600}
+.copia{margin:10px 0;padding:8px 10px;border:2px dashed var(--negro);background:#fffbe6;display:grid;gap:6px;font-size:14px}
+.copia img{max-width:260px;width:100%;border:var(--borde-fino)}
+.copia ul{margin:4px 0 0;padding-left:18px}
+.denuncias .acciones{margin-top:10px}
+.copia .etiqueta{justify-self:start}
+.copia ul li{display:list-item;border:0;padding:2px 0;background:none}
+
+/* botón con cara de enlace (las cuentas en Actividad) */
+.registro .enlace{all:unset;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.registro .enlace:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.registro .enlace:hover{color:var(--coral)}
+
+/* marcas de cuentas borradas estando suspendidas */
+.subtitulo{margin:22px 0 10px;font-size:15px;font-weight:900;text-transform:uppercase;border-top:var(--borde-fino);padding-top:14px}
+
+/* clicks de una cuenta */
+.movs summary{cursor:pointer;font-weight:800;font-size:12px;text-transform:uppercase;margin-top:4px}
+.movs ul{list-style:none;margin:6px 0 10px;padding:0;max-height:220px;overflow:auto;font-size:13px}
+.movs li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--negro);padding:3px 0}
+.movs li small{opacity:.7}
+
+.copia img.tag{width:64px;height:64px;object-fit:contain;background:var(--cian);border:var(--borde-fino)}

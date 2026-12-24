@@ -1,0 +1,79 @@
+/* ==========================================================================
+   ESPEJISMO · Perfil público (perfil.html)
+   Solo lo propio de esta página. Lo compartido vive en espejismo.css.
+   Dirección "Puerta del loft": el loft ocupa la pantalla y la credencial
+   queda en una columna al costado.
+   ========================================================================== */
+
+body{display:flex;flex-direction:column;min-height:100%}
+.perfil{flex:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+
+/* ---------- La puerta: portada del loft ---------- */
+.puerta{grid-column:1/-1;grid-row:1;position:relative;overflow:hidden;background:var(--fondo);min-height:calc(100dvh - 80px)}
+.portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.rotulo{position:absolute;left:40px;top:34px;right:460px}
+.etiqueta{display:inline-block;background:var(--coral);border:var(--borde-fino);padding:4px 9px;font-size:13px;font-weight:900;text-transform:uppercase}
+.rotulo h1{margin:12px 0 0;font-weight:900;font-stretch:125%;font-size:clamp(56px,7.4vw,108px);line-height:.86;text-transform:uppercase;color:var(--blanco);
+  -webkit-text-stroke:4px var(--negro);paint-order:stroke fill;text-shadow:8px 8px 0 var(--negro);overflow-wrap:anywhere}
+.datos-loft{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.datos-loft span{background:var(--blanco);border:var(--borde-fino);padding:6px 10px;font-weight:800;font-size:14px}
+
+/* El timbre: sticker con salpicadura, igual que "Editar loft" */
+.timbre{position:absolute;left:60px;bottom:70px;width:300px;height:220px;display:flex;align-items:center;justify-content:center}
+.timbre>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--negro)}
+.timbre .fab{font-size:24px;padding:14px 22px;min-height:62px;text-decoration:none;color:var(--negro);text-transform:uppercase;white-space:nowrap}
+.timbre .fab svg{width:22px;height:22px}
+.timbre .fab:focus-visible{outline:3px solid var(--blanco);outline-offset:4px}
+
+/* ---------- La ficha: credencial ---------- */
+.ficha{grid-column:2;grid-row:1;position:relative;z-index:2;align-self:start;margin:30px 36px 40px 0;display:flex;flex-direction:column;max-height:calc(100dvh - 150px);overflow:auto;box-shadow:12px 12px 0 var(--negro)}
+.ficha>*{border-bottom:var(--borde-fino)}
+.ficha>:last-child{border-bottom:0}
+.quien{display:flex;gap:14px;align-items:center;padding:14px;border-bottom:var(--borde)}
+.retrato{width:88px;height:88px;flex:none;object-fit:cover;object-position:50% 20%;border:var(--borde-fino)}
+.retrato.vacio{content:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23111" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>')}
+.quien h2{margin:0;font-weight:900;font-stretch:125%;font-size:26px;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.linea{margin:5px 0 0;font-size:13px;font-weight:700}
+.tag{display:inline-block;margin-top:7px;background:var(--negro);color:var(--blanco);font-size:11px;font-weight:900;text-transform:uppercase;padding:3px 7px}
+.oficial{font-size:10px;font-weight:800;background:var(--amarillo);border:2px solid var(--negro);padding:1px 5px;vertical-align:4px;font-stretch:100%}
+.frase{margin:0;padding:12px 14px;background:var(--amarillo);font-weight:900;font-size:16px;line-height:1.15;text-transform:uppercase}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.acciones>button,.acciones>.boton{flex:1 1 140px;min-width:0;white-space:normal;text-align:center;line-height:1.15}
+.acciones-chicas{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:2px}
+.acciones-chicas>*{all:unset;cursor:pointer;font-size:12px;font-weight:800;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
+.acciones-chicas>*:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.acciones-chicas>*:disabled{opacity:.5;cursor:default}
+.acciones button[aria-pressed=true]{background:var(--negro);color:var(--amarillo)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:var(--borde-fino);background:var(--blanco);color:var(--negro);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:13px;text-align:center}
+.boton.primario{background:var(--amarillo)}
+.info{margin:0;padding:6px 14px 10px}
+.info[hidden]{display:none}
+.info>div{padding:6px 0}
+.info dt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.info dd{margin:0;font-weight:800;font-size:15px}
+.info a{color:inherit;font-size:12px;margin-left:4px}
+
+.pubs{padding:12px 14px 14px}
+.pubs-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pubs-cab h3{margin:0;font-weight:900;font-stretch:120%;font-size:16px;text-transform:uppercase}
+.pubs-cab a{color:inherit;font-size:12px;font-weight:800}
+.pubs-grilla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pubs-grilla figure{margin:0;border:var(--borde-fino);background:var(--blanco)}
+.pubs-grilla img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:var(--borde-fino)}
+.pubs-grilla figcaption{font-size:11px;font-weight:700;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pubs .vacio{grid-column:1/-1;margin:0;font-size:13px}
+
+.toast{position:fixed;top:96px;z-index:30}
+
+/* ---------- Celular: la puerta arriba y la ficha abajo ---------- */
+@media(max-width:900px){
+  .perfil{display:block}
+  .puerta{min-height:0;height:min(62vh,460px);border-bottom:var(--borde)}
+  .rotulo{left:14px;top:14px;right:14px}
+  .rotulo h1{font-size:clamp(40px,13vw,64px);-webkit-text-stroke:3px var(--negro);text-shadow:5px 5px 0 var(--negro)}
+  .datos-loft{gap:6px;margin-top:10px}.datos-loft span{font-size:12px;padding:4px 8px}
+  .timbre{left:auto;right:-6px;bottom:-4px;width:200px;height:150px}
+  .timbre .fab{font-size:17px;padding:10px 14px;min-height:50px}
+  .ficha{margin:0;max-height:none;overflow:visible;border-left:0;border-right:0;border-top:0;box-shadow:none}
+  .toast{top:72px}
+}

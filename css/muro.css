@@ -1,0 +1,145 @@
+/* ==========================================================================
+   ESPEJISMO · Muro
+   Solo lo propio de esta página. Lo compartido vive en espejismo.css.
+   ========================================================================== */
+
+body{--cielo:var(--amarillo);--lejos:color-mix(in srgb,var(--fondo) 38%,#fff)}
+header{position:sticky;top:0;z-index:10}
+
+/* ---------- Ciudad con parallax ----------
+   Cada capa es un SVG usado como máscara: la forma sale del archivo y el color del CSS.
+   Archivos en assets/muro/siluetas/ (ver README). */
+.ciudad{position:relative;height:460px;overflow:hidden;background:var(--cielo)}
+.cielo{position:absolute;inset:0;background:var(--cielo)}
+.sol{position:absolute;right:16%;top:54px;width:150px;height:150px;border-radius:50%;background:var(--blanco);border:var(--borde)}
+.capa{position:absolute;left:0;right:0;bottom:0;background:var(--c);
+  -webkit-mask:var(--forma) repeat-x left bottom/auto 100%;mask:var(--forma) repeat-x left bottom/auto 100%}
+.horizonte{--c:var(--lejos);--forma:url(../assets/muro/siluetas/horizonte.svg);height:100%}
+.segundo{--c:var(--negro);--forma:url(../assets/muro/siluetas/segundo_plano.svg);height:60%;mask-position:-380px bottom;-webkit-mask-position:-380px bottom}
+.primer{--c:var(--fondo);--forma:url(../assets/muro/siluetas/primer_plano.svg);height:45%;bottom:-1px}
+.capa,.sol,.titular{will-change:transform}
+.titular{position:absolute;left:max(20px,calc(50% - 330px));top:56px}
+.titular h1{margin:0;font-size:84px;line-height:.95;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.titular p{margin:10px 0 0;display:inline-block;background:var(--negro);color:var(--amarillo);font-weight:800;font-size:15px;text-transform:uppercase;padding:6px 10px;transform:rotate(-2deg)}
+
+/* ---------- Feed ---------- */
+.feed{position:relative;z-index:2;max-width:680px;margin:-40px auto 0;padding:0 20px 80px;display:flex;flex-direction:column;gap:28px}
+#posteos{display:flex;flex-direction:column;gap:28px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:var(--borde-fino);color:var(--negro);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:13px;white-space:nowrap}
+.boton:hover{background:var(--blanco)}
+.publicar[hidden]{display:none}
+.publicar{display:flex;align-items:center;gap:18px;padding:18px 20px}
+.publicar b{font-weight:900;font-stretch:120%;font-size:18px;text-transform:uppercase}
+.publicar p{margin:4px 0 0;font-size:14px}
+.etiqueta{align-self:flex-start;margin:12px 0 -8px;background:var(--negro);color:var(--amarillo);font-size:20px;font-weight:900;font-stretch:125%;text-transform:uppercase;padding:8px 14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--blanco)}
+
+/* ---------- Posteo ---------- */
+.post{display:flex;flex-direction:column;scroll-margin-top:96px}
+.borrar-post{min-height:32px;padding:0 8px;font-size:11px;border-width:2px;margin-left:6px}
+.borrar-post[data-seguro]{background:var(--rojo)}
+.post-cab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:var(--borde)}
+.ava{width:44px;height:44px;flex:none;border-radius:50%;border:var(--borde-fino)}
+.quien{display:flex;flex-direction:column;line-height:1.2;margin-right:auto}
+.quien b{font-weight:900;font-size:16px}
+.quien small{font-size:13px}
+/* insignias junto al nombre: crew (stencil blanco sobre negro) y lugar (pin del mapa sobre su color) */
+.linea-nombre{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.insignias{display:inline-flex;gap:4px}
+.insignia{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:var(--c,var(--negro));border:2px solid var(--negro);flex:none;transform:rotate(-3deg)}
+.insignia+.insignia{transform:rotate(3deg)}
+.insignia svg{width:15px;height:15px}
+.insignia .relleno{fill:var(--blanco)}
+.insignia .trazo{fill:none;stroke:var(--blanco);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.insignia.lugar .trazo{stroke:var(--negro)}
+a.insignia:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+@media(hover:hover){a.insignia:hover{transform:rotate(0) scale(1.12)}}
+/* nombres que llevan al perfil */
+a.autor{color:inherit;text-decoration:none;border-bottom:3px solid transparent}
+a.autor:focus-visible{border-bottom-color:currentColor}
+@media(hover:hover){a.autor:hover{border-bottom-color:currentColor}}
+.oficial{font-size:10px;font-weight:800;text-transform:uppercase;background:var(--amarillo);border:2px solid var(--negro);padding:1px 5px;margin-left:6px;vertical-align:2px}
+.vis{font-size:11px;font-weight:800;text-transform:uppercase;border:2px solid var(--negro);padding:3px 7px;white-space:nowrap}
+.foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:var(--borde);background:var(--gris)}
+.texto{margin:0;padding:14px 16px 4px;font-size:16px;line-height:1.5}
+.acciones{display:flex;gap:10px;padding:12px 16px 16px;flex-wrap:wrap}
+.acciones button{display:inline-flex;align-items:center;gap:8px;text-transform:none;font-size:14px}
+.acciones svg{width:22px;height:22px;flex:none}
+.megusta{position:relative}
+.megusta[aria-pressed=true]{background:var(--coral);box-shadow:var(--sombra-chica)}
+.megusta[aria-pressed=true] .gota{fill:currentColor}
+.estallido{position:absolute;left:4px;top:50%;width:64px;height:64px;margin-top:-32px;color:var(--negro);pointer-events:none;opacity:0;transform:scale(.2)}
+.megusta.pop .estallido{animation:estallido .5s ease-out}
+@keyframes estallido{0%{opacity:1;transform:scale(.2) rotate(0)}60%{opacity:1;transform:scale(1.15) rotate(25deg)}100%{opacity:0;transform:scale(1.35) rotate(35deg)}}
+
+/* ---------- Comentarios ---------- */
+.comentarios{border-top:var(--borde);background:var(--gris);padding:12px 16px 16px}
+.comentarios ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px}
+.comentarios li{background:var(--blanco);border:var(--borde-fino);padding:8px 10px;font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
+.comentarios li b{font-weight:900}
+.comentarios li p{margin:0;grid-column:1;overflow-wrap:anywhere}
+/* acciones de cada comentario: responder y (si es tuyo) borrar */
+.comentarios .acc-com{grid-column:1/-1;display:flex}
+.comentarios .acc-com{gap:14px;margin-top:2px}
+.comentarios .acc-com button{min-height:32px;padding:0;background:none;border:0;box-shadow:none;font-size:12px;font-weight:900;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--negro)}
+.comentarios .acc-com button:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+@media(hover:hover){.comentarios .acc-com button:hover{background:var(--amarillo)}}
+/* respuestas: colgadas del comentario, con una regla negra a la izquierda */
+.comentarios .respuestas{grid-column:1/-1;margin:8px 0 0 4px;padding:0 0 0 12px;border-left:4px solid var(--negro);gap:8px}
+.comentarios .respuestas li{background:var(--gris)}
+.comentarios li.borrado{background:transparent;border-style:dashed}
+.comentarios li.borrado p{font-style:italic;color:#555}
+a.mencion{color:inherit;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+/* aviso "Respondiendo a @…" arriba del campo */
+.comentar-form .respondiendo{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--amarillo);border:var(--borde-fino);padding:4px 4px 4px 10px;font-size:13px;font-weight:800}
+.comentar-form .respondiendo[hidden]{display:none}
+.comentar-form .respondiendo button{min-height:30px;min-width:30px;padding:0 6px;border-width:2px;font-size:13px}
+.comentarios .vacio{font-size:14px;margin:0 0 12px}
+.comentar-form{display:flex;flex-wrap:wrap;gap:8px}
+.comentar-form input{flex:1;font:inherit;font-size:16px;min-height:44px;border:var(--borde-fino);padding:0 12px;background:var(--blanco);color:var(--negro);border-radius:0}
+.comentar-form input:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+
+/* ---------- Primeros pasos y estado sin amigos ---------- */
+.paso{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--cian)}
+.paso .premio{flex:none;width:74px;height:74px;border-radius:50%;background:var(--amarillo);border:var(--borde);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-stretch:120%;line-height:1;transform:rotate(-8deg)}
+.paso .premio span{font-size:22px}.paso .premio small{font-size:10px;text-transform:uppercase}
+.paso div{flex:1}
+.paso b{font-weight:900;font-stretch:120%;font-size:17px;text-transform:uppercase}
+.paso p{margin:2px 0 0;font-size:14px}
+.solo{padding:18px 20px}
+.solo b{font-weight:900;font-stretch:120%;font-size:18px;text-transform:uppercase}
+.solo p{margin:6px 0 12px;font-size:15px}
+
+/* ---------- Control de prueba ---------- */
+.prueba{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+.prueba>span{font-weight:800;text-transform:uppercase;font-size:12px}
+.prueba small{font-size:13px;max-width:520px}
+
+.toast{position:fixed;top:90px}
+
+@media(max-width:700px){
+  .ciudad{height:320px}
+  .sol{width:90px;height:90px;top:36px;right:10%}
+  .titular{top:34px}
+  .titular h1{font-size:50px}
+  .titular p{font-size:12px}
+  .feed{margin-top:-28px;padding:0 12px 60px;gap:22px}
+  #posteos{gap:22px}
+  .publicar{flex-direction:column;align-items:flex-start;gap:12px}
+  .paso{flex-wrap:wrap}
+  .paso .premio{width:60px;height:60px}
+  .toast{top:70px}
+}
+@media (prefers-reduced-motion:reduce){.capa,.sol,.titular{transform:none!important}}
+/* botones de admin (solo con cuenta admin) */
+.borrar-post.admin,.borrar-com.admin{background:var(--coral)}
+
+.denunciar-post,.denunciar-com{background:transparent;box-shadow:none;border-color:transparent;text-decoration:underline;font-size:12px;padding:0 6px;min-height:32px}
+
+/* Muro en vivo: fotos nuevas (botón arriba), comentarios nuevos (punto en "Comentar" y destello en el hilo) */
+.hay-nuevas{position:sticky;top:12px;z-index:5;display:block;margin:0 auto 14px;min-height:44px;padding:0 18px;background:var(--negro);color:var(--amarillo);border:var(--borde);box-shadow:4px 4px 0 var(--coral);font-weight:900;text-transform:uppercase;cursor:pointer}
+.hay-nuevas[hidden]{display:none}
+.comentar.hay-nuevos{position:relative}
+.comentar.hay-nuevos::after{content:'';position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--coral);border:2px solid var(--negro)}
+.comentarios li.nuevo{animation:com-nuevo 2.4s ease-out}
+@keyframes com-nuevo{0%{background:var(--amarillo)}100%{background:transparent}}
+@media (prefers-reduced-motion: reduce){.comentarios li.nuevo{animation:none;background:var(--amarillo)}}

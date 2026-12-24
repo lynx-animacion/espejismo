@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Gente</title>
+<meta name="claude:search" content="Buscador de gente de una red social estilo afiche pop: un campo grande para buscar por @, nombre o crew, y una grilla de tarjetas con el retrato del avatar, el nombre, el @, la crew y el barrio, con botones para ver el perfil y agregar a amigos. Brutalismo punk-pop con bordes negros gruesos y sombras duras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/gente.css?v=1">
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<main class="gente">
+  <h1>Gente</h1>
+  <form class="buscar panel" id="fBuscar" role="search">
+    <label for="q">Buscá por @, nombre o crew</label>
+    <div class="fila"><input id="q" name="q" type="search" maxlength="30" autocomplete="off" spellcheck="false" placeholder="mora.k, Tinta Negra…"><button class="primario" type="submit">Buscar</button></div>
+  </form>
+  <p class="estado" id="estado" role="status"></p>
+  <section aria-labelledby="tRes"><h2 class="etiqueta" id="tRes">Gente nueva en la ciudadela</h2><div class="tarjetas" id="resultados"></div></section>
+  <section id="secEjemplo" aria-labelledby="tEj" hidden><h2 class="etiqueta" id="tEj">Personas de ejemplo</h2><p class="nota">Son de mentira: están para que la ciudadela no se vea vacía mientras llega la gente.</p><div class="tarjetas" id="ejemplos"></div></section>
+</main>
+<footer class="pie-legal"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a><a href="mailto:lynx.animacion@gmail.com">Contacto</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/gente.js?v=1"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

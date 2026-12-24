@@ -1,0 +1,77 @@
+/* ==========================================================================
+   ESPEJISMO · Espacio (interior de un lugar de la ciudadela, en vivo)
+   Solo lo propio de esta página. Lo compartido vive en espejismo.css.
+   ========================================================================== */
+
+body{overflow:hidden}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;gap:20px}
+
+main{position:relative;background:var(--fondo);overflow:hidden;touch-action:none;border:var(--borde);box-shadow:var(--sombra-grande);margin:0 28px 28px 20px}
+main canvas{display:block;width:100%;height:100%}
+
+/* ---------- Carga ---------- */
+#carga{position:absolute;inset:0;display:grid;place-items:center;background:var(--amarillo);z-index:8}
+#carga div{width:min(360px,80%)}
+#carga .logo{font-size:64px;margin-bottom:18px;text-align:center}
+#carga p{margin:0 0 8px;font-weight:800;text-transform:uppercase;font-size:13px}
+#carga i{display:block;height:18px;border:var(--borde-fino);background:var(--blanco)}
+#carga b{display:block;height:100%;width:0;background:var(--negro);transition:width .2s}
+
+/* ---------- Cartel con el nombre del lugar ---------- */
+.cartel{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;z-index:3;max-width:calc(100% - 28px)}
+.cartel > div{background:var(--blanco);border:var(--borde);box-shadow:var(--sombra-chica);padding:6px 12px 7px}
+.cartel h1{margin:0;font-size:22px;line-height:1.05;font-weight:900;font-stretch:120%;text-transform:uppercase}
+.cartel small{font-size:12px;font-weight:700}
+.volver{display:grid;place-items:center;width:46px;height:46px;flex:none;background:var(--negro);color:var(--amarillo);border:var(--borde);font-size:22px;font-weight:900;text-decoration:none;box-shadow:var(--sombra-chica)}
+.volver:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+
+/* ---------- Quién está ---------- */
+.gente{position:absolute;right:14px;top:14px;z-index:3;background:var(--negro);color:var(--amarillo);border:var(--borde);padding:6px 12px;font-size:13px;font-weight:800;text-transform:uppercase}
+.gente:empty{display:none}
+
+/* ---------- Nombres y globitos sobre cada avatar ---------- */
+.etiquetas{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.etq{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-100%);will-change:transform}
+.etq .nombre{pointer-events:auto;cursor:pointer;font:inherit;font-size:12px;font-weight:900;font-stretch:112%;text-transform:none;min-height:0;padding:2px 8px;background:var(--blanco);color:var(--negro);border:2px solid var(--negro);box-shadow:2px 2px 0 var(--negro);white-space:nowrap}
+.etq.propia .nombre{background:var(--amarillo);cursor:default}
+.etq .nombre:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.etq.silenciado .nombre{text-decoration:line-through;opacity:.7}
+.globo{position:relative;width:max-content;max-width:220px;padding:7px 11px;background:var(--blanco);border:var(--borde-fino);box-shadow:3px 3px 0 var(--negro);font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;animation:globo-entra .18s ease-out}
+.globo::after{content:"";position:absolute;left:50%;bottom:-11px;width:14px;height:14px;background:var(--blanco);border-right:var(--borde-fino);border-bottom:var(--borde-fino);transform:translateX(-50%) rotate(45deg)}
+.globo.sale{opacity:0;transition:opacity .4s}
+@keyframes globo-entra{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.globo{animation:none}}
+
+/* menú al tocar el nombre de otra persona */
+.menu-persona{position:absolute;z-index:6;display:grid;gap:6px;padding:8px;background:var(--amarillo);border:var(--borde);box-shadow:var(--sombra-chica);min-width:170px}
+.menu-persona b{font-size:13px}
+.menu-persona a,.menu-persona button{display:flex;align-items:center;min-height:40px;padding:0 12px;border:var(--borde-fino);background:var(--blanco);color:var(--negro);font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none}
+
+/* ---------- Música del lugar ---------- */
+.musica-sitio{position:absolute;right:14px;top:64px;z-index:3;width:min(300px,calc(100% - 28px))}
+
+/* ---------- Chat y gestos ---------- */
+.barra{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;display:flex;gap:10px;align-items:flex-end;pointer-events:none}
+.barra > *{pointer-events:auto}
+.chat{display:flex;gap:8px;flex:1;max-width:560px}
+.chat input{flex:1;min-width:0;min-height:46px;padding:0 12px;font:inherit;font-size:16px;border:var(--borde);background:var(--blanco);box-shadow:var(--sombra-chica)}
+.chat input:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.gestos{position:relative}
+.gestos > button{min-height:46px;background:var(--blanco);box-shadow:var(--sombra-chica)}
+.menu-gestos{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;gap:6px;padding:8px;background:var(--amarillo);border:var(--borde);box-shadow:var(--sombra-chica);min-width:200px}
+.menu-gestos button{justify-content:flex-start;min-height:40px;background:var(--blanco)}
+@media(max-width:640px){ .chat button{padding:0 12px} .gestos > button{padding:0 12px} }
+
+.aviso-cuenta{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;margin:0;background:var(--blanco);border:var(--borde);box-shadow:var(--sombra-chica);padding:8px 12px;font-size:14px;font-weight:700;width:max-content;max-width:calc(100% - 28px);text-align:center}
+.aviso-cuenta button{min-height:36px;padding:0 10px;background:var(--negro);color:var(--amarillo);margin:0 4px}
+
+/* lo oculto se oculta aunque arriba tenga display propio */
+.barra[hidden],.menu-gestos[hidden],.musica-sitio[hidden],.aviso-cuenta[hidden]{display:none}
+
+/* en el celular la navegación es una barra fija abajo (64px): la app ocupa el resto */
+@media(max-width:800px){ .app{height:calc(100dvh - 64px);gap:10px} main{margin:0 10px 10px} .cartel h1{font-size:18px} .gente{top:auto;bottom:72px;right:14px} .musica-sitio{top:128px} }
+
+/* Modo foto (css/foto.css): la cámara va debajo del contador de gente, y al sacar la foto se esconde lo demás */
+#vista > .foto-btn{top:66px}
+.app.foto #barra,.app.foto .cartel,.app.foto .gente,.app.foto .etiquetas,.app.foto .aviso-cuenta,.app.foto .musica-sitio,.app.foto .menu-persona{display:none}
+@media (max-width:700px){#vista > .foto-btn{top:60px;width:48px;height:48px;min-height:48px}}

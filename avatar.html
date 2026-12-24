@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Tu avatar</title>
+<meta name="claude:search" content="Editor de avatar estilo fanzine: el personaje 3D aparece recortado como sticker sobre un afiche tramado, con etiquetas de cinta (pelo, remera, piel, calza, zapas) que se tocan para elegir colores de un muestrario de pintura; se gira arrastrando. Una segunda pestaña arma una credencial de la ciudad con nombre, edad, pronombres, crew y calle, con el avatar como foto. Brutalismo punk-pop, como un creador de personajes de videojuego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/avatar.css?v=7">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <div class="tabs vistas" role="tablist" aria-label="Perfil">
+    <button role="tab" id="tAvatar" aria-selected="true" aria-pressed="true" aria-controls="vAvatar">Avatar</button>
+    <button role="tab" id="tCred" aria-selected="false" aria-pressed="false" aria-controls="vCred">Credencial</button>
+  </div>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<!-- ========== Editor de avatar (fanzine) ========== -->
+<section class="vista" id="vAvatar" role="tabpanel" aria-labelledby="tAvatar">
+  <main class="poster" id="poster">
+    <div class="poster-tit"><h1>Armá<br>tu pinta</h1><p>Tocá una etiqueta · arrastrá para girar</p></div>
+    <svg class="hilos" id="hilos" aria-hidden="true"></svg>
+    <div id="cintas"></div>
+    <div class="premio" id="premio"><span>+50</span><small>clicks al<br>guardar</small></div>
+    <div class="carga" id="carga"><div class="logo">Espejismo</div><p>Cargando tu avatar…</p></div>
+    <div class="sticker">
+      <svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 30c16 0 14 22 30 20s20-14 28-2-12 22 0 32 28 10 24 24-24 4-26 18 16 26 2 34-22-14-34-8-8 32-24 30-6-28-20-32-28 16-36 4 16-22 8-32-30-2-26-18 30-4 32-18-18-26-4-34 24 12 32 0-4-30 18-30z"/><circle cx="16" cy="40" r="6"/><circle cx="186" cy="168" r="7"/></svg>
+      <button class="fab" id="bGuardar">Guardar</button>
+    </div>
+  </main>
+  <aside class="panel muestrario">
+    <div class="cab"><b id="parteNombre">Remera</b><span>muestrario</span></div>
+    <div class="tabs prendas" id="prendas" hidden aria-label="Prenda"></div>
+    <div class="cara" id="cara" hidden></div>
+    <div class="tabs submats" id="submats" hidden></div>
+    <div class="chips" id="chips"></div>
+    <p class="nota-tiendas">Las estampas, la ropa y los peinados nuevos llegan desde las tiendas de la ciudadela.</p>
+    <div class="pie">
+      <button id="bAleatorio">Aleatorio</button>
+      <button id="bDeshacer" disabled>Deshacer</button>
+      <button id="bOriginal">Original</button>
+    </div>
+  </aside>
+</section>
+
+<!-- ========== Credencial ========== -->
+<section class="vista" id="vCred" role="tabpanel" aria-labelledby="tCred" hidden>
+  <div class="cred-zona">
+    <div class="credencial" id="credencial">
+      <div class="cred-cab"><div class="logo">Espejismo</div><span>Credencial<br>de la ciudadela</span></div>
+      <div class="cred-foto"><span class="cred-sol"></span><img id="cFoto" alt="Tu avatar"></div>
+      <dl class="cred-datos">
+        <div class="ancho"><dt>Nombre</dt><dd id="cNombre">Tu nombre</dd></div>
+        <div id="cEdadFila"><dt>Edad</dt><dd id="cEdad">—</dd></div>
+        <div><dt>Pronombres</dt><dd id="cPron">—</dd></div>
+        <div><dt>Crew</dt><dd id="cCrew">Sin crew</dd></div>
+        <div><dt>Vive en</dt><dd id="cBarrio">—</dd></div>
+        <div class="ancho"><dt>Frase</dt><dd id="cFrase" class="frase">—</dd></div>
+      </dl>
+      <div class="cred-pie"><span class="barras" aria-hidden="true"></span><span id="cNumero">N° 000000</span></div>
+      <div class="sello" id="cSello">En<br>trámite</div>
+    </div>
+  </div>
+  <form class="panel cred-form" id="fCred" novalidate>
+    <div class="cab"><b>Tus datos</b><span>credencial</span></div>
+    <div class="campos">
+      <label class="campo"><span>Nombre</span><input name="nombre" maxlength="24" autocomplete="nickname" required placeholder="Cómo te van a ver en la ciudadela"></label>
+      <div class="fila2">
+        <label class="campo"><span>Fecha de nacimiento</span><input name="nacimiento" type="date" required></label>
+        <label class="campo"><span>Pronombres</span><select name="pronombres"><option value="">Prefiero no decir</option><option>él</option><option>ella</option><option>elle</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="mostrarEdad" checked><span>Mostrar mi edad en la credencial</span></label>
+      <p class="privado">Tu fecha de nacimiento no se muestra a nadie: solo la usamos para calcular tu edad y comprobar que tenés 16 años o más (<a href="privacidad.html">privacidad</a>).</p>
+      <div class="fila2">
+        <label class="campo"><span>Crew</span><input name="crew" maxlength="20" autocomplete="off" placeholder="Sin crew"></label>
+        <label class="campo"><span>Vive en</span><select name="barrio" id="sBarrio"></select></label>
+      </div>
+      <label class="campo"><span>Pose de la foto</span><select name="pose"></select></label>
+      <label class="campo"><span>Tu frase</span><input name="frase" maxlength="60" autocomplete="off" placeholder="Algo corto que te represente"></label>
+      <p class="error" id="cError" role="alert" hidden></p>
+    </div>
+    <div class="pie"><button class="primario" id="bCred">Guardar credencial</button></div>
+  </form>
+</section>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>   <!-- los @ de ejemplo no se pueden elegir como usuario -->
+<script type="module" src="js/avatar.js?v=19"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

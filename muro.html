@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejismo · Muro</title>
+<meta name="claude:search" content="Muro de una red social estilo afiche pop: arriba, siluetas planas de ciudad en capas (horizonte, segundo plano y primer plano) con efecto parallax que se hunden al bajar. Debajo, un feed de fotos tomadas dentro del mundo 3D, con me gusta que estalla en salpicadura, y comentarios, separado en De tus amigos y En la ciudadela, más tarjetas de primeros pasos. Brutalismo punk-pop con bordes negros gruesos y sombras duras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/espejismo.css?v=9">
+<link rel="stylesheet" href="css/nube.css?v=9">
+<link rel="stylesheet" href="css/muro.css?v=11">
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Espejismo">Espejismo</div>
+  <nav aria-label="Secciones">
+    <a href="muro.html" aria-current="page">Muro</a>
+    <a href="ciudadela.html">Ciudadela</a>
+    <a href="index.html">Mi loft</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="yo" href="perfil.html" aria-label="Tu perfil"><img alt=""></a>
+</header>
+
+<section class="ciudad">
+  <div class="cielo" aria-hidden="true"></div>
+  <div class="sol" data-vel="0.75" aria-hidden="true"></div>
+  <div class="capa horizonte" data-vel="0.55" aria-hidden="true"></div>
+  <div class="titular" data-vel="0.45">
+    <h1>El muro</h1>
+    <p>Lo que pasa en la ciudadela</p>
+  </div>
+  <div class="capa segundo" data-vel="0.28" aria-hidden="true"></div>
+  <div class="capa primer" aria-hidden="true"></div>
+</section>
+
+<main class="feed">
+  <div class="publicar panel">
+    <div>
+      <b>Tu foto puede estar acá</b>
+      <p>Los posteos del muro salen de fotos tomadas adentro de Espejismo. Decorá tu loft y sacá la primera.</p>
+    </div>
+    <a class="boton primario" href="index.html">Ir a mi loft</a>
+  </div>
+  <div id="posteos"></div>
+  <div class="prueba">
+    <span>Vista de prueba</span>
+    <div class="tabs" role="group" aria-label="Simular usuario">
+      <button id="conAmigos" aria-pressed="true">Con amigos</button>
+      <button id="sinAmigos" aria-pressed="false">Soy nuevo</button>
+    </div>
+    <small>Posteos, personas y fotos de ejemplo. Tus me gusta y comentarios se guardan solo en este navegador.</small>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="pie-legal"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a><a href="mailto:lynx.animacion@gmail.com">Contacto</a></footer>
+
+<script src="js/comun.js?v=2"></script>
+<script src="js/datos.js?v=12"></script>
+<script src="js/muro.js?v=20"></script>
+<script type="module" src="js/nube.js?v=23"></script>
+</body>
+</html>

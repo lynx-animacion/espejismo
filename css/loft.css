@@ -1,0 +1,128 @@
+/* ==========================================================================
+   ESPEJISMO · Mi loft
+   Solo lo propio de esta página. Lo compartido vive en espejismo.css.
+   ========================================================================== */
+
+body{overflow:hidden}
+
+/* ---------- Distribución: cabecera + (catálogo) + vista 3D ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;gap:20px}
+.app.editando{grid-template-columns:340px minmax(0,1fr)}
+.app:not(.editando) aside,.app:not(.editando) .ed{display:none}
+header{grid-column:1/-1}
+#estado{font-size:13px;font-weight:600}
+
+/* ---------- Catálogo (panel de edición) ---------- */
+aside{display:flex;flex-direction:column;overflow:hidden;margin:0 0 28px 20px}
+aside .tabs{padding:14px 16px 6px;flex:none}
+.lista{overflow-y:auto;padding:10px 16px 20px;flex:1}
+.lista h3{font-size:14px;font-weight:900;font-stretch:120%;text-transform:uppercase;margin:20px 0 10px}
+.lista h3:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.item{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 6px 8px;height:auto;border:var(--borde);text-transform:none}
+.item img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--gris);border:var(--borde-fino)}
+.item small{font-size:12px;font-weight:900;font-stretch:112%;text-transform:uppercase;text-align:left;line-height:1.15}
+.item[aria-pressed=true]{background:var(--cian);box-shadow:5px 5px 0 var(--negro)}
+
+/* ---------- Vista 3D ---------- */
+main{position:relative;background:var(--fondo);overflow:hidden;touch-action:none;border:var(--borde);box-shadow:var(--sombra-grande);margin:0 28px 28px 20px}
+.editando main{margin-left:0}
+main canvas{display:block;width:100%;height:100%}
+.ayuda{position:absolute;left:14px;top:14px;font-size:13px;font-weight:600;background:var(--blanco);border:var(--borde-fino);padding:6px 10px;pointer-events:none;max-width:calc(100% - 28px)}
+
+/* ---------- Pantalla de carga ---------- */
+#carga{position:absolute;inset:0;display:grid;place-items:center;background:var(--amarillo);z-index:5}
+#carga div{width:min(360px,80%)}
+#carga .logo{font-size:64px;margin-bottom:18px;text-align:center}
+#carga p{margin:0 0 8px;font-weight:800;text-transform:uppercase;font-size:13px}
+#carga i{display:block;height:18px;border:var(--borde-fino);background:var(--blanco)}
+#carga b{display:block;height:100%;width:0;background:var(--negro);transition:width .2s}
+
+/* ---------- Barra del mueble seleccionado ---------- */
+.sel{position:absolute;left:16px;bottom:16px;display:none;flex-direction:column;width:min(480px,calc(100% - 230px));box-shadow:var(--sombra)}
+.sel.on{display:flex}
+.sel .fila{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:var(--borde)}
+.sel strong{margin-right:auto;font-weight:900;font-stretch:120%;font-size:17px;text-transform:uppercase}
+.sel .fila button{width:44px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--negro);color:var(--blanco);border-color:var(--negro)}
+.sel .fila button:hover{background:#333}
+.sel .fila .borrar{background:var(--rojo);color:var(--negro)}
+.sel svg{width:22px;height:22px}
+/* partes del mueble: una pestaña por material, la franja de colores pinta la elegida */
+.sel .partes{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:var(--borde-fino)}
+.sel .partes[hidden]{display:none}
+.sel .partes button{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;font-size:13px;font-weight:800;background:var(--blanco);border:var(--borde-fino)}
+.sel .partes button[aria-pressed=true]{background:var(--amarillo)}
+.sel .partes i{width:14px;height:14px;border:2px solid var(--negro)}
+#selColores{display:flex;gap:0;flex-wrap:nowrap}
+#selColores button{flex:1;width:auto;height:42px;min-height:42px;padding:0;border:0;border-right:var(--borde-fino)}
+#selColores button:last-child{border-right:0}
+#selColores button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--blanco),inset 0 0 0 7px var(--negro)}
+
+/* ---------- Sticker Editar loft / Listo ---------- */
+.fab .ok,.editando .fab svg:not(.ok){display:none}
+.editando .fab .ok{display:block}
+
+/* ---------- Celular ---------- */
+@media(max-width:800px){
+  .app{gap:10px;height:calc(100dvh - 64px)}
+  .app.editando{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 44vh}
+  #estado,#bJson,.editando .yo{display:none}
+  aside{grid-row:3;margin:0 10px 10px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+  main,.editando main{margin:0 10px;box-shadow:5px 5px 0 var(--negro)}
+  .ayuda{display:none}
+  .sel{left:8px;right:8px;bottom:8px;width:auto}
+  .sel .fila{padding:8px}
+  .sel strong{font-size:14px}
+  .sel.on~.sticker{bottom:auto;top:-18px}
+}
+
+/* ---------- De visita en el loft de otra persona (index.html?visita=…) ---------- */
+.app.visita .sticker, .app.visita .ed{display:none}
+.app.visita #estado{font-weight:700}
+.app.visita #estado a{color:inherit;font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(max-width:800px){
+  /* de visita: el estado pasa a ser una franja arriba del loft, con el enlace para volver */
+  .app.visita #estado{display:block;position:fixed;left:20px;right:20px;bottom:78px;z-index:5;background:var(--blanco);border:var(--borde-fino);padding:8px 10px;font-size:12px;line-height:1.3}
+}
+
+/* ---------- Música del loft: botón con nota junto a la cámara, y su panel ---------- */
+.musica-btn{position:absolute;right:82px;top:14px;z-index:3;width:56px;height:56px;min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--amarillo);color:var(--negro);border:var(--borde);box-shadow:4px 4px 0 var(--negro)}
+.musica-btn[hidden],.editando .musica-btn,.foto .musica-btn{display:none}
+.musica-btn svg{width:26px;height:26px}
+@media(hover:hover){.musica-btn:hover{background:var(--amarillo);transform:rotate(4deg)}}
+.musica-btn[aria-expanded=true]{transform:rotate(4deg);background:var(--coral)}
+.musica-btn-eq{display:none;position:absolute;right:4px;bottom:4px;align-items:flex-end;gap:2px;height:12px}
+.musica-btn-eq i{width:3px;height:4px;background:var(--negro);animation:eq .8s ease-in-out infinite alternate}
+.musica-btn-eq i:nth-child(2){animation-delay:-.3s}.musica-btn-eq i:nth-child(3){animation-delay:-.55s}
+.musica-btn.sonando .musica-btn-eq{display:flex}
+.musica-btn.sonando svg{transform:translateY(-3px) scale(.85)}
+.musica-pop{position:absolute;right:14px;top:84px;z-index:6;width:min(380px,calc(100% - 28px));background:var(--blanco);border:var(--borde);box-shadow:var(--sombra)}
+.musica-pop[hidden],.editando .musica-pop,.foto .musica-pop{display:none}
+.musica-pop .cab{display:flex;justify-content:space-between;align-items:center}
+.musica-cerrar{width:36px;height:36px;min-height:36px;padding:0;background:var(--blanco);color:var(--negro);border-color:var(--blanco)}
+.musica-pop-cuerpo{padding:14px;display:grid;gap:12px}
+#musicaLoft:empty{display:none}
+#musicaLoft .musica{max-width:100%}
+@media(max-width:800px){
+  .musica-btn{right:72px;top:10px;width:50px;height:50px;min-height:50px}
+  .musica-pop{top:70px;right:10px;width:calc(100% - 20px)}
+}
+.app.visita .musica-btn{right:14px}
+@media(max-width:800px){ .app.visita .musica-btn{right:10px} }
+
+/* muebles especiales: el precio en clicks hasta desbloquearlos (supabase/12_clicks.sql) */
+.item{position:relative}
+.item .precio{position:absolute;top:4px;right:4px;padding:2px 6px 2px 20px;background:var(--negro);color:var(--amarillo);font-size:11px;font-weight:800;line-height:1.3;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd400' stroke-width='3'%3E%3Crect x='5' y='11' width='14' height='10'/%3E%3Cpath d='M8 11V7a4 4 0 018 0v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:5px 50%}
+.item.especial img{opacity:.75}
+
+/* plaza.html: "sin pared" en el panel, y el enlace para ver la plaza en vivo */
+.item.sin-pared span{display:grid;place-items:center;width:100%;aspect-ratio:1;background:var(--gris);border:var(--borde-fino);font-size:44px;font-weight:900;line-height:1}
+#bVivo{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 14px;border:var(--borde-fino);background:var(--blanco);color:var(--negro);text-decoration:none;font-weight:800;text-transform:uppercase;font-size:13px}
+@media (max-width:700px){#bVivo{min-height:40px;padding:0 10px;font-size:12px}}
+/* plaza.html: el tag de la crew (dónde y qué tamaño) */
+#lista .opciones{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+#lista .opciones button{min-height:36px;padding:0 10px;border:var(--borde-fino);background:var(--blanco);font:inherit;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
+#lista .opciones button[aria-pressed="true"]{background:var(--negro);color:var(--amarillo)}
+#lista .nota-tag{font-size:12px;line-height:1.4;margin:6px 0 4px;color:#333}

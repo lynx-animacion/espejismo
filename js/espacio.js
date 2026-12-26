@@ -45,6 +45,7 @@ let lugar = DATOS.LUGARES.find(l => l.id === ID && l.tipo !== 'loft') || null;
 if(!lugar && nube) lugar = await nube.lugar(ID);
 if(!lugar){
   cargaTxt.innerHTML = 'Este lugar no existe o se cerró. <a href="ciudadela.html">Volver al mapa</a>';
+  document.getElementById('carga').dataset.error = '1';   // ya dice qué pasa: que no lo pise el aviso de error
   throw new Error('lugar inexistente: ' + ID);
 }
 document.title = `Espejismo · ${lugar.nombre}`;

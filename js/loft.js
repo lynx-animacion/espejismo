@@ -70,6 +70,7 @@ if(EN_PLAZA){
       document.getElementById('cargaTxt').innerHTML = !l ? 'Este espacio no existe o se cerró. <a href="ciudadela.html">Volver al mapa</a>'
         : l.tipo !== 'publico' ? `Por ahora solo los espacios públicos se arman con bloques. <a href="espacio.html?id=${encodeURIComponent(PLAZA)}">Entrar al lugar</a>`
         : `Solo quien abrió este espacio lo puede armar. <a href="espacio.html?id=${encodeURIComponent(PLAZA)}">Entrar al espacio</a>`;
+      document.getElementById('carga').dataset.error = '1';   // ya dice qué pasa: que no lo pise el aviso de error
       throw new Error('plaza ajena o inexistente: ' + PLAZA);
     }
   }

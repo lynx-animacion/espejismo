@@ -18,8 +18,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import {EXT, GRAD, GRAD_PLANO, aToon, cargarModelo, leerAvatar, vestirAvatar, normalizarAvatar, rutaAvatar, esPose, nombrePose} from './motor.js?v=7';
-import {crearPelo} from './pelo.js?v=6';
+import {EXT, GRAD, GRAD_PLANO, aToon, cargarModelo, leerAvatar, vestirAvatar, normalizarAvatar, rutaAvatar, esPose, nombrePose} from './motor.js?v=8';
+import {crearPelo} from './pelo.js?v=7';
 import {armarPlaza3D, normalizarPlaza, PLAZA_INICIAL, medidor, grillaAlturas, SALTO, fuenteTag} from './bloques.js?v=4';
 
 const ID = new URLSearchParams(location.search).get('id') || '';
@@ -580,7 +580,7 @@ if(miPersona){
 // Con tu avatar en el espacio: elegís pose, encuadre y filtro, y la publicás en el muro "en <lugar>".
 // Mientras posás, los demás te ven en esa pose y mirando hacia ese lado; la gente sigue moviéndose: sirve para fotos en grupo.
 let enFoto = false, esperaPose;
-if(miPersona) nube.cuentaLista.then(() => nube.suspendida ? null : import('./foto.js?v=13')).then(m => m?.iniciarFoto({
+if(miPersona) nube.cuentaLista.then(() => nube.suspendida ? null : import('./foto.js?v=14')).then(m => m?.iniciarFoto({
   THREE, renderer, scene, camera, controls, avatar:miPersona, anim:(n) => animar(miPersona, n), app:document.querySelector('.app'), vista, toast, resize,
   setEdicion(){}, isEditando:() => false,
   setModoFoto(v){

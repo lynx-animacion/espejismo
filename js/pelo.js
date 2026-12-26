@@ -7,7 +7,7 @@
 //       en cada cuadro, después de mixer.update(dt):  pelo.actualizar(dt);
 //       para una foto o un retrato quietos:           pelo.reiniciar();
 import * as THREE from 'three';
-import {ES_HUESO_PELO} from './motor.js?v=7';
+import {ES_HUESO_PELO} from './motor.js?v=8';
 
 // Ajustes por cadena (según el nombre del hueso, sin la letra final). "default" vale para las que no figuran.
 //  rigidez: cuánto tira hacia la pose de reposo (más = más duro).   amortiguacion: cuánto frena el vaivén.

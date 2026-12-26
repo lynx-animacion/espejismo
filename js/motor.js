@@ -22,12 +22,27 @@ export function aToon(m, grad=GRAD){
 
 // ---------- Carga de modelos ----------
 const loader = new GLTFLoader();
+// Trae un archivo con tiempo límite y reintentos: si una descarga se queda colgada (conexión lenta o cortada),
+// se corta a los 20 s y se vuelve a pedir, hasta 3 veces. Así la pantalla de carga nunca queda trabada para siempre.
+// En la compu (localhost) se revalida siempre con el servidor, para ver enseguida una exportación nueva con el mismo
+// nombre; publicado (GitHub Pages) usa la caché normal del navegador, que es mucho más rápido al volver a entrar.
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+async function traer(url, intentos = 3){
+  for(let i = 1; ; i++){
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 20000);
+    try{
+      const r = await fetch(url, {cache:LOCAL ? 'no-cache' : 'default', signal:corte.signal});
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return EXT.endsWith('.txt') ? await r.text() : await r.arrayBuffer();
+    }catch(e){
+      if(i >= intentos || /^HTTP 4/.test(e.message)) throw e;
+      await new Promise(ok => setTimeout(ok, 600 * i));   // un respiro antes de reintentar
+    }finally{ clearTimeout(reloj); }
+  }
+}
 export async function cargarModelo(url){
-  // no-cache: el navegador revalida con el servidor, así una exportación nueva con el mismo nombre se ve enseguida
-  const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(r.status);
-  let buf;
-  if(EXT.endsWith('.txt')){ const s = (await r.text()).trim(); buf = Uint8Array.from(atob(s), c=>c.charCodeAt(0)).buffer; }
-  else buf = await r.arrayBuffer();
+  let buf = await traer(url);
+  if(EXT.endsWith('.txt')) buf = Uint8Array.from(atob(buf.trim()), c=>c.charCodeAt(0)).buffer;
   const g = await loader.parseAsync(buf,'');
   // las poses son clips de un solo cuadro (duración 0) y así three.js no las reproduce: les damos un instante de largo
   // "parada" (avatar femenino) es el mismo clip que "parado"

@@ -2,7 +2,7 @@
 // La página que lo usa le pasa su escena, cámara, controles y avatar con iniciarFoto(ctx).
 // Estilos en css/foto.css. Las fotos publicadas se guardan con el formato que leerá el muro.
 
-import {esPose, nombrePose} from './motor.js?v=7';
+import {esPose, nombrePose} from './motor.js?v=8';
 
 const ALTURA = {min:0.3, max:9};   // altura del punto de mira de la cámara, en metros del loft
 

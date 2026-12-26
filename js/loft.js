@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {EXT, rutaAvatar, GRAD, GRAD_PLANO, aToon, cargarModelo, leerAvatar, vestirAvatar, POSE_PORTADA} from './motor.js?v=7';
-import {crearPelo} from './pelo.js?v=6';
+import {EXT, rutaAvatar, GRAD, GRAD_PLANO, aToon, cargarModelo, leerAvatar, vestirAvatar, POSE_PORTADA} from './motor.js?v=8';
+import {crearPelo} from './pelo.js?v=7';
 import {RUTA_PLAZA, CATS_PLAZA, PAREDES_PLAZA, CARPETA_PLAZA, esDesnivel, MAX_BLOQUES, SALTO, PLAZA_INICIAL, medidor, grillaAlturas, normalizarPlaza, ponerTagPlaza, dondeVaTag, NOMBRES_DONDE, fuenteTag, NOMBRES_LADO, NOMBRES_TAM} from './bloques.js?v=4';
 
 {
@@ -144,9 +144,13 @@ function prepara(n, gltf){
 
 const cargaBar = document.getElementById('cargaBar'), cargaTxt = document.getElementById('cargaTxt');
 let listos = 0;
+// si tarda, avisamos que sigue intentando (cada modelo se reintenta solo si su descarga se cuelga)
+const avisoLento = setTimeout(() => { if(listos < todos.length){ cargaTxt.dataset.lento = '1'; cargaTxt.textContent += ' · la conexión está lenta, sigo intentando'; } }, 12000);
 await Promise.all(todos.map(n => cargarModelo(RUTA+CARPETA[n]+'/'+n+EXT).then(g=>prepara(n,g)).catch(e=>console.warn('No se pudo cargar',n,e)).finally(()=>{
-  listos++; cargaBar.style.width = (listos/todos.length*100)+'%'; cargaTxt.textContent = `Cargando modelos… ${listos} / ${todos.length}`;
+  listos++; cargaBar.style.width = (listos/todos.length*100)+'%';
+  cargaTxt.textContent = `Cargando modelos… ${listos} / ${todos.length}` + (cargaTxt.dataset.lento ? ' · la conexión está lenta, sigo intentando' : '');
 })));
+clearTimeout(avisoLento);
 CATS.forEach(c=>c.items = c.items.filter(n=>protos[n]));
 
 // ---------- Miniaturas ----------
@@ -940,7 +944,7 @@ function guardarPortada(){
 
 // ---------- Modo foto (componente en js/foto.js) ----------
 // De visita en el loft de otra persona no hay modo foto: las fotos se sacan en el loft propio.
-if(!anfitrion && !EN_PLAZA) import('./foto.js?v=13').then(m => m.iniciarFoto({
+if(!anfitrion && !EN_PLAZA) import('./foto.js?v=14').then(m => m.iniciarFoto({
   THREE, renderer, scene, camera, controls, avatar, anim, app, vista, toast, destino, resize,
   setEdicion, isEditando: () => editando, setModoFoto: (v) => { modoFoto = v; if(v) ayuda(); },
   colorFondo: () => est.habitacion.colorFondo,

@@ -1,9 +1,9 @@
 // ESPEJISMO · Tu avatar: editor fanzine (cuerpo, prendas, colores y cara) y credencial con los datos del perfil.
 // Estilos en css/espejismo.css (compartido) y css/avatar.css. Motor 3D compartido en js/motor.js.
 import * as THREE from 'three';
-import {crearPelo} from './pelo.js?v=6';
+import {crearPelo} from './pelo.js?v=7';
 import {clave, EXT, AVATARES, rutaAvatar, aToon, cargarModelo, leer, guardar, CLAVE_AVATAR, CATEGORIAS, prendasDe, materialesDe, caraDe,
-  normalizarAvatar, vestirAvatar, colorBase, NOMBRES_MAT, CARA_NOMBRES, nombreLindo, leerAvatar, CLAVE_PERFIL, leerPerfil, esPose, nombrePose} from './motor.js?v=7';
+  normalizarAvatar, vestirAvatar, colorBase, NOMBRES_MAT, CARA_NOMBRES, nombreLindo, leerAvatar, CLAVE_PERFIL, leerPerfil, esPose, nombrePose} from './motor.js?v=8';
 
 const EDAD_MINIMA = 16;   // ver terminos.html (y supabase/11_terminos.sql, que lo controla en la base)
 const PREMIO = 50;        // clicks del objetivo "Diseñá tu avatar"

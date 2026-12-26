@@ -61,7 +61,7 @@
     const el = e.target;
     if(el && el !== window){
       // un script que no se pudo bajar sí frena la página; una imagen o una hoja de estilo, no
-      if(el.tagName === 'SCRIPT'){
+      if(el.tagName === 'SCRIPT' && !el.dataset.opcional){
         const nombre = (el.src || 'un script').split('/').pop();
         // un módulo puede fallar por él o por algo que importa: volver a pedirlo con import() devuelve el error de verdad
         if(el.type === 'module' && el.src) import(el.src).then(

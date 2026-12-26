@@ -13,7 +13,17 @@
 
 const URL_SUPABASE = 'https://cjgrqctgxoifobvyzrru.supabase.co';
 const CLAVE_PUBLICA = 'sb_publishable_cMoyzmozcBBD_a34V2iP3g_2VLmU9Hg';   // pensada para ir en el sitio: la seguridad la ponen las reglas (RLS)
-const BIBLIOTECA = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const BIBLIOTECA = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';   // solo si falta la copia local
+// supabase-js viene incluido en el proyecto (vendor/supabase/supabase.js), así los bloqueadores de rastreo no lo frenan
+function cargarSupabase(){
+  if(window.supabase?.createClient) return Promise.resolve(window.supabase);
+  return new Promise((ok, mal) => {
+    const s = document.createElement('script'); s.src = 'vendor/supabase/supabase.js'; s.async = true; s.dataset.opcional = '1';   // si falla hay plan B: que no lo marque como error de carga
+    s.onload = () => window.supabase?.createClient ? ok(window.supabase) : mal(new Error('supabase.js sin createClient'));
+    s.onerror = () => mal(new Error('no se pudo bajar vendor/supabase/supabase.js'));
+    document.head.append(s);
+  }).catch(e => { console.warn('Supabase local no disponible, pruebo el CDN', e); return import(BIBLIOTECA); });
+}
 
 const CLAVE_AVATAR = 'espejismo-avatar-v1', CLAVE_PERFIL = 'espejismo-perfil-v1', CLAVE_CUENTA = 'espejismo-cuenta-v1';
 const CLAVE_LOFT = 'espejismo-monoambiente-v1', CLAVE_PORTADA = 'espejismo-portada-v1', CLAVE_AMIGOS = 'espejismo-amigos-v1';
@@ -959,7 +969,7 @@ const api = {subir, subirLoft, perfilPublico, loftPublico, sumarVisita,
   get clicks(){ return misClicks; }, catalogo, precio, tengo, premio:(m) => premios.get(m), comprar, cargarClicks, revisarLogros, denunciar, get sesion(){ return sesion; }, get usuario(){ return leer(CLAVE_CUENTA)?.usuario || null; }};
 pintarBoton();
 try{
-  const {createClient} = await import(BIBLIOTECA);
+  const {createClient} = await cargarSupabase();
   // realtime.worker: la señal de "sigo acá" del canal en vivo corre en un Worker, así no se frena cuando la pestaña
 // queda en segundo plano (si se frena, Supabase corta la conexión y los demás dejan de verte)
   sb = createClient(URL_SUPABASE, CLAVE_PUBLICA, {auth:{persistSession:true, detectSessionInUrl:true, flowType:'pkce'}, realtime:{worker:true}});

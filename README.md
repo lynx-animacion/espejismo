@@ -31,6 +31,7 @@ El `.gitignore` deja afuera los `.blend` y sus backups `.blend1`, los archivos `
 ```
 index.html            la entrada: lleva al muro (y los links viejos index.html?visita=… al loft)
 loft.html             contenido del loft (sin estilos ni lógica)
+vendor/               three.js y supabase-js incluidos en el proyecto (ver vendor/LEEME.md): así los bloqueadores no los frenan
 css/espejismo.css     design system compartido: tokens, tipografías y componentes
 css/loft.css          estilos propios del loft
 js/loft.js            escena 3D, editor, avatar y navegación

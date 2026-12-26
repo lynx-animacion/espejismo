@@ -19,13 +19,14 @@
 // no tiene WebGL (el 3D), que es lo primero que hay que revisar cuando no carga ninguna página 3D.
 {
   const errores = [];
-  const mostrar = (msg) => {
-    const c = document.getElementById('carga'); if(!c || c.dataset.error) return;
-    c.dataset.error = '1';
+  const mostrar = (msg, {pisar = false} = {}) => {
+    const c = document.getElementById('carga'); if(!c || (c.dataset.error && !(pisar && c.dataset.error === 'auto'))) return;
+    c.dataset.error = 'auto';
     const caja = c.querySelector('p') || c;
     caja.innerHTML = '';
     const t = document.createElement('span'); t.textContent = 'No pudo terminar de cargar. '; caja.append(t);
-    const d = document.createElement('code'); d.textContent = String(msg).slice(0, 220);
+    const nav = (navigator.userAgent.match(/(Firefox|Chrome|Edg|OPR|Safari)\/[\d.]+/g) || []).join(' ');
+    const d = document.createElement('code'); d.textContent = String(msg).slice(0, 300) + (nav ? `\n[${nav}]` : '');
     d.style.cssText = 'display:block;margin:8px 0;font:12px/1.35 monospace;text-transform:none;white-space:pre-wrap;word-break:break-word;user-select:all';
     caja.append(d);
     const fila = document.createElement('span'); fila.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px';
@@ -35,12 +36,44 @@
     fila.append(b1, b2); caja.append(fila);
   };
   window.ESPEJISMO.errorDeCarga = mostrar;
-  const anotar = (msg) => { errores.push(msg); if(document.getElementById('carga')) mostrar(msg); };
+  // recorre los import de un módulo (dos niveles) y devuelve el primero que no se puede bajar, con su motivo
+  const mapa = (() => { try{ return JSON.parse(document.querySelector('script[type=importmap]')?.textContent || '{}').imports || {}; }catch{ return {}; } })();
+  const resolver = (dep, base) => {
+    if(mapa[dep]) return mapa[dep];
+    for(const [k, v] of Object.entries(mapa)) if(k.endsWith('/') && dep.startsWith(k)) return v + dep.slice(k.length);
+    return new URL(dep, base).href;
+  };
+  async function buscarCaido(url, nivel = 0, vistos = new Set()){
+    if(vistos.has(url)) return null; vistos.add(url);
+    let texto;
+    try{
+      const r = await fetch(url, {cache:'no-store'});
+      if(!r.ok) return `no se pudo bajar ${url} (HTTP ${r.status})`;
+      texto = await r.text();
+    }catch(e){ return `no se pudo bajar ${url} (${e.message}: puede ser la conexión, un firewall o antivirus, o un bloqueador)`; }
+    if(nivel >= 2) return null;
+    const deps = [...texto.matchAll(/^\s*import\s[^'"]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]/gm)].map(m => m[1] || m[2]);
+    for(const d of deps){ const r = await buscarCaido(resolver(d, url), nivel + 1, vistos); if(r) return r; }
+    return null;
+  }
+  const anotar = (msg) => { errores.push(msg); if(document.getElementById('carga')) mostrar(msg, {pisar:/^Falló /.test(msg)}); };
   window.addEventListener('error', e => {
     const el = e.target;
     if(el && el !== window){
       // un script que no se pudo bajar sí frena la página; una imagen o una hoja de estilo, no
-      if(el.tagName === 'SCRIPT') anotar('No se pudo bajar ' + (el.src || 'un script').split('/').pop() + '. Revisá la conexión, o si un bloqueador de anuncios lo está frenando.');
+      if(el.tagName === 'SCRIPT'){
+        const nombre = (el.src || 'un script').split('/').pop();
+        // un módulo puede fallar por él o por algo que importa: volver a pedirlo con import() devuelve el error de verdad
+        if(el.type === 'module' && el.src) import(el.src).then(
+          () => anotar(`${nombre} cargó recién al reintentar: tocá Reintentar.`),
+          async (x) => {
+            const m = x?.message || String(x);
+            // si fue una descarga, buscamos cuál de los archivos que importa no se pudo bajar
+            const cual = /fetch|import/i.test(m) ? await buscarCaido(el.src) : null;
+            anotar(`Falló ${nombre}: ` + (cual || m + (/fetch|import/i.test(m) ? ' · Los archivos se bajan bien ahora: puede ser una copia vieja guardada en el navegador. Probá Ctrl+Shift+R, o borrar los datos del sitio.' : '')));
+          });
+        else anotar('No se pudo bajar ' + nombre + '. Revisá la conexión, o si un bloqueador de anuncios lo está frenando.');
+      }
       return;
     }
     anotar(e.message + (e.filename ? ` (${e.filename.split('/').pop()}:${e.lineno})` : ''));

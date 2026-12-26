@@ -48,7 +48,7 @@ const nombre = n => {
 
 // ---------- Estado ----------
 const CLAVE = EN_PLAZA ? `espejismo-plaza-${PLAZA}-v1` : 'espejismo-monoambiente-v1', CLAVE_PORTADA = 'espejismo-portada-v1';
-// index.html?visita=mora.k: el loft de otra persona, para recorrerlo (sin editar ni guardar).
+// loft.html?visita=mora.k: el loft de otra persona, para recorrerlo (sin editar ni guardar).
 // Los de ejemplo salen de js/datos.js; los de cuentas reales, de la nube (js/nube.js).
 const VISITA = EN_PLAZA ? null : new URLSearchParams(location.search).get('visita');
 let anfitrion = VISITA ? (window.ESPEJISMO?.datos?.usuario(VISITA) ?? null) : null;

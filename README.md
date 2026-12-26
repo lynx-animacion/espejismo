@@ -29,7 +29,8 @@ El `.gitignore` deja afuera los `.blend` y sus backups `.blend1`, los archivos `
 ## Estructura
 
 ```
-index.html            contenido del loft (sin estilos ni lógica)
+index.html            la entrada: lleva al muro (y los links viejos index.html?visita=… al loft)
+loft.html             contenido del loft (sin estilos ni lógica)
 css/espejismo.css     design system compartido: tokens, tipografías y componentes
 css/loft.css          estilos propios del loft
 js/loft.js            escena 3D, editor, avatar y navegación
@@ -113,7 +114,7 @@ Cómo te ven desde afuera. Dirección "Puerta del loft": la portada del loft ocu
 - **Direcciones:** `perfil.html?u=mora.k` es el perfil de otra persona; `perfil.html` sin nada es el tuyo. El retrato redondo de la cabecera lleva a tu perfil en todas las páginas.
 - **Insignias:** junto al nombre de cada autor en el Muro van su crew (con el stencil de su pared en el mapa, o un aerosol si no tiene) y su lugar en la ciudadela (con el mismo pin del mapa). Las dos llevan al mapa. Salen de `ESPEJISMO.datos.insignias(id)`; los íconos y las crews de ejemplo están en `ICONOS` y `CREWS` de `js/datos.js`.
 - **Quién enlaza acá:** los nombres de los autores y de quienes comentan en el Muro, y el dueño de cada lugar en la Ciudadela ("De mora.k"). `ciudadela.html#m6-3` abre el mapa con ese lugar elegido (lo usa "ver en el mapa").
-- **Tocar timbre:** lleva a `index.html?visita=mora.k`, el loft de esa persona en modo paseo: tu avatar camina por su casa, pero no se puede editar, no hay modo foto (las fotos se sacan en el loft propio) y no se guarda nada. Arriba hay un enlace para volver a su perfil.
+- **Tocar timbre:** lleva a `loft.html?visita=mora.k`, el loft de esa persona en modo paseo: tu avatar camina por su casa, pero no se puede editar, no hay modo foto (las fotos se sacan en el loft propio) y no se guarda nada. Arriba hay un enlace para volver a su perfil.
 - **Tu perfil** se arma con lo que guardaste en este navegador: credencial y retrato (editor de avatar), tu loft, tu primer lugar en la ciudadela y tus fotos. En lugar de "Agregar a amigos" muestra "Editar avatar" y "Editar credencial".
 - **Portada del loft:** una foto fija del loft entero (1280 × 800). La tuya se saca sola cada vez que salís del modo edición o entrás al loft con cambios, y se guarda en `espejismo-portada-v1`. Las de los usuarios de ejemplo están en `assets/perfiles/<usuario>/portada.jpg` junto a su `retrato.png`.
 - **Privacidad:** la fecha de nacimiento nunca se muestra; la edad, solo si la persona activó "Mostrar mi edad". No hay botón de denunciar.
@@ -147,7 +148,7 @@ El sitio sigue siendo estático: el navegador habla directo con Supabase. La seg
 - **Entrar:** botón **Entrar** en la cabecera → mail → llega un enlace (sin contraseña) que hay que abrir en el mismo navegador. Te lleva a la credencial. La primera vez se sube lo que ya tenías armado en ese navegador y se pide tu **@** (minúsculas, números, punto o guion bajo; los @ de ejemplo no se pueden usar).
 - **Cómo se sincroniza:** las páginas siguen leyendo y guardando en el navegador como antes. Al entrar, `nube.js` baja tu perfil de la cuenta al navegador (y recarga una vez si cambió algo). Al guardar el avatar o la credencial, `avatar.js` llama a `ESPEJISMO.nube.subir()`. El retrato se sube a `retratos/<id de la cuenta>/retrato.png` y en el navegador queda solo el enlace.
 - **Tu loft:** con la cuenta abierta, cada cambio se sube solo unos segundos después del último (abajo del loft dice "guardado en tu cuenta"). La portada (la foto del loft entero de tu perfil) se sube cuando cambia. Al entrar desde otro navegador, **manda la cuenta**: el loft de la cuenta reemplaza al de ese navegador. La primera vez, si la cuenta no tiene loft, se sube el del navegador.
-- **Visitas:** `index.html?visita=usuario` abre el loft de cualquier cuenta (sin editar ni guardar nada). Suman solo las visitas de gente con cuenta, una por persona por loft por día (sin cuenta no hay forma de saber si es la misma persona recargando); tu propio loft no suma. El contador solo lo puede cambiar la función `sumar_visita`, no el dueño del loft.
+- **Visitas:** `loft.html?visita=usuario` abre el loft de cualquier cuenta (sin editar ni guardar nada). Suman solo las visitas de gente con cuenta, una por persona por loft por día (sin cuenta no hay forma de saber si es la misma persona recargando); tu propio loft no suma. El contador solo lo puede cambiar la función `sumar_visita`, no el dueño del loft.
 - **Fotos:** con la cuenta abierta, **Publicar en el muro** (modo foto) sube la foto al depósito `fotos` y la anota en `posteos`. Sin cuenta, queda en el navegador como antes (hasta 8) y se avisa que los demás no la ven.
 - **Muro:** muestra las fotos de las cuentas que podés ver, más nuevas primero (hasta 60), y las mezcla con los posteos de ejemplo mientras haya menos de `MIN_REALES` (5, en `js/muro.js`). En "En la ciudadela" las reales van antes que las de ejemplo. Me gusta y comentarios en fotos reales van a la cuenta (sin cuenta, el botón pide entrar); en las de ejemplo siguen en el navegador. Podés borrar tus fotos, tus comentarios y cualquier comentario en tus fotos.
 - **Amigos:** **+ Agregar a amigos** en el perfil de una cuenta real se guarda en tu cuenta (no hace falta que la otra persona acepte). Las fotos **Solo amigos** las ven las personas que **el autor** agregó como amigos; las fotos de quienes agregaste aparecen en "De tus amigos". El depósito `fotos` es público: la dirección de cada foto es larga y al azar, pero quien la tenga puede abrirla, también las de "Solo amigos".
@@ -292,13 +293,13 @@ Todos los materiales se convierten al cargar en `MeshToonMaterial` con un degrad
 - **Colores:** negro `#111`, blanco, amarillo `#ffd400` (cabecera y selección) y coral `#ff5a4e`. El marco de la página toma el color de fondo que el usuario elige para su loft (`--fondo`).
 - **Forma:** bordes negros de 3–4 px, sombras negras duras desplazadas (sin difuminar) y esquinas rectas.
 - **Botón Editar loft / Listo:** sticker coral torcido con salpicadura negra detrás (tomado de la dirección A · Fotocopia).
-- Los tokens están como variables CSS al principio de `index.html` (`--negro`, `--amarillo`, `--borde`, `--sombra`…).
+- Los tokens están como variables CSS al principio de `css/espejismo.css` (`--negro`, `--amarillo`, `--borde`, `--sombra`…).
 
 ## Agregar muebles
 
 1. Exportá desde Blender a glTF binario (`.glb`), con Y hacia arriba y el origen en la base del objeto (y = 0).
 2. Guardalo en `assets/loft/<categoría>/<nombre>.glb`.
-3. Sumá el nombre a la lista `items` de esa categoría en `CATS`, dentro de `index.html`.
+3. Sumá el nombre a la lista `items` de esa categoría en `CATS`, dentro de `js/loft.js`.
 
 Cada material del mueble se puede pintar aparte: al seleccionar un mueble con más de un material aparece una pestaña por parte ("Parte 1", "Parte 2", "Vidrio") y la franja de colores pinta la elegida. Al seleccionar, arranca en el primer material opaco. En Habitación, "Color de marcos" pinta el material `2` de las paredes (marcos de ventanas y detalles) y "Color de paredes" el material `1`. Las lámparas chocan solo por la base (±0,6), así el brazo puede pasar por encima de otros muebles.
 

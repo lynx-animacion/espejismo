@@ -330,7 +330,7 @@ function pintarInfo(){
       ${l.tipo !== 'loft' && l.musica ? '<div class="musica-sitio" id="musicaSitio"></div>' : ''}
       ${propio && l.tipo !== 'loft' ? `<div class="campo"><span>Música del lugar</span>${campoMusica(l.musica, !!l.musica)}<span class="nota">Un tema o una lista de SoundCloud. Suena para quien entra.</span></div>` : ''}
       ${l.tipo !== 'loft' ? `<div class="dato" id="genteLugar">${textoPersonas(personasEn(l))}</div>` : ''}
-      ${l.tipo === 'loft' ? '<a class="boton primario" href="index.html">Entrar a mi loft</a>'
+      ${l.tipo === 'loft' ? '<a class="boton primario" href="loft.html">Entrar a mi loft</a>'
         : `<a class="boton primario" href="espacio.html?id=${encodeURIComponent(l.id)}">Entrar</a>`}
       ${propio && l.real && l.tipo === 'publico' ? `<a class="boton" href="plaza.html?id=${encodeURIComponent(l.id)}">Armar la plaza</a>` : ''}
       ${propio && l.tipo !== 'loft' ? '<button id="bSoltar">Soltar el lote</button>' : ''}

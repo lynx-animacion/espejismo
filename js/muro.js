@@ -56,7 +56,7 @@ const nombreCon = (nombre, propio, extra = '') => {
 };
 const PASOS = [
   {premio:50, titulo:'Diseñá tu avatar', texto:'Elegí pelo, ropa y colores.', enlace:'avatar.html', boton:'Ir al editor', listo:true},
-  {premio:30, titulo:'Decorá tu loft', texto:'Poné al menos tres muebles.', enlace:'index.html', boton:'Ir a mi loft', listo:true},
+  {premio:30, titulo:'Decorá tu loft', texto:'Poné al menos tres muebles.', enlace:'loft.html', boton:'Ir a mi loft', listo:true},
 ];
 
 // ---------- Estado del usuario (en el servidor será su cuenta) ----------
@@ -132,8 +132,8 @@ function hilo(p){
 const PASOS_CUENTA = [
   {id:'avatar', premio:50, titulo:'Diseñá tu avatar', texto:'Elegí pelo, ropa y colores, y guardalo.', enlace:'avatar.html', boton:'Ir al editor'},
   {id:'credencial', premio:30, titulo:'Completá tu credencial', texto:'Tu nombre y tu fecha de nacimiento.', enlace:'avatar.html#credencial', boton:'Ir a la credencial'},
-  {id:'loft', premio:30, titulo:'Decorá tu loft', texto:'Poné al menos tres muebles.', enlace:'index.html', boton:'Ir a mi loft'},
-  {id:'foto', premio:50, titulo:'Publicá tu primera foto', texto:'Desde tu loft, con el modo foto.', enlace:'index.html', boton:'Sacar una foto'},
+  {id:'loft', premio:30, titulo:'Decorá tu loft', texto:'Poné al menos tres muebles.', enlace:'loft.html', boton:'Ir a mi loft'},
+  {id:'foto', premio:50, titulo:'Publicá tu primera foto', texto:'Desde tu loft, con el modo foto.', enlace:'loft.html', boton:'Sacar una foto'},
   {id:'amigo', premio:30, titulo:'Agregá a tu primer amigo', texto:'Buscá gente por @, nombre o crew.', enlace:'gente.html', boton:'Buscar gente'},
 ];
 const pasosQueFaltan = () => {

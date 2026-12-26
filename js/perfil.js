@@ -98,9 +98,9 @@ $('datosLoft').innerHTML = otro?.sinLoft ? `<span>${soyYo ? 'Todavía no armaste
 
 const bEntrar = $('bEntrar');
 if(otro?.sinLoft && !soyYo) bEntrar.style.display = 'none';
-else if(otro && !soyYo){ bEntrar.href = 'index.html?visita=' + encodeURIComponent(u.id); bEntrar.querySelector('span').textContent = 'Tocar timbre'; }
-else if(soyYo){ bEntrar.href = 'index.html'; bEntrar.querySelector('span').textContent = otro.sinLoft ? 'Decorar tu loft' : 'Entrar'; }
-else { bEntrar.href = 'index.html'; bEntrar.querySelector('span').textContent = u.loft.objetos ? 'Entrar' : 'Decorar tu loft'; }
+else if(otro && !soyYo){ bEntrar.href = 'loft.html?visita=' + encodeURIComponent(u.id); bEntrar.querySelector('span').textContent = 'Tocar timbre'; }
+else if(soyYo){ bEntrar.href = 'loft.html'; bEntrar.querySelector('span').textContent = otro.sinLoft ? 'Decorar tu loft' : 'Entrar'; }
+else { bEntrar.href = 'loft.html'; bEntrar.querySelector('span').textContent = u.loft.objetos ? 'Entrar' : 'Decorar tu loft'; }
 
 // ---------- La ficha ----------
 const retrato = $('retrato');

@@ -4,7 +4,7 @@
 //   · al entrar, baja tu perfil de la cuenta al navegador (o, la primera vez, sube lo que ya tenías armado);
 //   · cuando guardás el avatar o la credencial, lo sube (avatar.js llama a ESPEJISMO.nube.subir());
 //   · cuando cambiás tu loft, lo sube unos segundos después (loft.js llama a ESPEJISMO.nube.subirLoft());
-//   · busca perfiles y lofts de otras personas (perfil.html?u=usuario, index.html?visita=usuario);
+//   · busca perfiles y lofts de otras personas (perfil.html?u=usuario, loft.html?visita=usuario);
 //   · el muro: publicar fotos, me gusta, comentarios y amigos (muro.js, foto.js, perfil.js y datos.js la usan);
 //   · la ciudadela: los lugares que abre cada cuenta y los canales en vivo (ciudadela.js, espacio.js);
 //   · seguridad: firmas para lo en vivo (nadie puede hacerse pasar por otra persona) y bloqueos;
@@ -798,7 +798,7 @@ function ventanaBorrar(){
     if(r.error){ m.textContent = r.error; b.disabled = false; f.querySelector('.nube-volver').disabled = false; return; }
     ventana(`<h2 id="nubeTit">Tu cuenta se borró</h2><p>Se borró todo lo que tenías en Espejismo. Gracias por haber pasado.</p>
       <div class="nube-acciones"><button class="primario nube-fin" type="button">Volver al inicio</button></div>`);
-    const fin = () => { location.href = 'index.html'; };
+    const fin = () => { location.href = 'muro.html'; };
     dlg.querySelector('.nube-fin').onclick = fin;
     dlg.addEventListener('close', fin, {once:true});
   });
